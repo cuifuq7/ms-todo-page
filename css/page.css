@@ -75,7 +75,7 @@ nav {
 .nav-links {
     display: flex;
     align-items: center;
-    gap: 2rem;
+    gap: 1.5rem;
 }
 
 .nav-links a, .nav-links span {
@@ -201,6 +201,25 @@ nav {
     margin: 0 auto 2rem;
     position: relative;
     z-index: 1;
+}
+
+/* 官网首页“无需登录即可浏览”的公开访问提示 */
+.hero-notice {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: -1rem auto 0;
+    padding: 0.5rem 1.2rem;
+    border-radius: 50px;
+    background: rgba(16, 185, 129, 0.08);
+    color: #047857;
+    font-size: 0.95rem;
+    position: relative;
+    z-index: 1;
+}
+
+.hero-notice i {
+    color: #059669;
 }
 
 .download-container {
@@ -1349,6 +1368,24 @@ footer {
     color: var(--primary-color);
 }
 
+/* 首页“联系方式”一行（Google 品牌审核需要可公开访问的联系入口） */
+.app-about-contact {
+    text-align: center;
+    margin-top: 0.9rem;
+    font-size: 0.9rem;
+    color: var(--text-light);
+}
+
+.app-about-contact a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.app-about-contact a:hover {
+    text-decoration: underline;
+}
+
 @media (max-width: 900px) {
     .app-about {
         padding: 3rem 1.2rem;
@@ -1492,4 +1529,366 @@ footer {
         gap: 1rem;
         font-size: 0.9rem;
     }
+}
+
+/* ==========================================================================
+   文档类页面（隐私政策 / 服务条款 / 应用入口 / 登录说明）
+   与官网首页同源，均为公开页面：无需注册、无需登录即可阅读
+   ========================================================================== */
+.privacy-page-hero {
+    padding: 4rem 10% 3rem;
+    text-align: center;
+    background: linear-gradient(135deg, #eff6ff 0%, #ffffff 50%, #f8fafc 100%);
+    position: relative;
+    overflow: hidden;
+    border-bottom: 1px solid var(--gray-200);
+}
+
+.privacy-page-hero::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -10%;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(37, 99, 235, 0.03) 0%, transparent 70%);
+    border-radius: 50%;
+    z-index: 0;
+}
+
+.privacy-page-hero h1 {
+    font-size: 2.8rem;
+    font-weight: 800;
+    background: linear-gradient(135deg, #1e40af, var(--primary-color), #3b82f6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    margin-bottom: 1rem;
+    position: relative;
+    z-index: 1;
+}
+
+.privacy-page-hero .meta {
+    color: var(--text-light);
+    font-size: 1rem;
+    position: relative;
+    z-index: 1;
+}
+
+.privacy-page-hero .meta span {
+    margin: 0 0.8rem;
+}
+
+.privacy-page-hero .shield-icon {
+    font-size: 3.5rem;
+    color: var(--primary-color);
+    margin-bottom: 1.5rem;
+    display: inline-block;
+    background: rgba(37, 99, 235, 0.08);
+    width: 80px;
+    height: 80px;
+    line-height: 80px;
+    border-radius: 50%;
+    position: relative;
+    z-index: 1;
+}
+
+.privacy-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 3rem 2rem 5rem;
+}
+
+.privacy-lang-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 0;
+    margin-bottom: 3rem;
+    background: var(--gray-100);
+    border-radius: 50px;
+    padding: 4px;
+    max-width: 320px;
+    margin-left: auto;
+    margin-right: auto;
+    border: 1px solid var(--gray-200);
+}
+
+.privacy-lang-tab {
+    flex: 1;
+    padding: 10px 24px;
+    border-radius: 50px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: var(--transition);
+    color: var(--text-light);
+    border: none;
+    background: transparent;
+}
+
+.privacy-lang-tab.active {
+    background: var(--primary-color);
+    color: white;
+    box-shadow: var(--shadow-sm);
+}
+
+.privacy-lang-tab:hover:not(.active) {
+    color: var(--primary-color);
+}
+
+/* 中英文版本同时渲染（避免因切换标签导致审核抓取不到正文） */
+.privacy-section {
+    display: block;
+}
+
+.privacy-section + .privacy-section {
+    margin-top: 3rem;
+    padding-top: 2rem;
+    border-top: 2px dashed var(--gray-200);
+}
+
+.privacy-section h2 {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin: 3rem 0 1.2rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 2px solid var(--gray-200);
+}
+
+.privacy-section h2:first-child {
+    margin-top: 0;
+}
+
+.privacy-section h3 {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--primary-color);
+    margin: 2rem 0 0.8rem;
+}
+
+.privacy-section p {
+    color: var(--text-light);
+    line-height: 1.8;
+    margin-bottom: 1rem;
+}
+
+.privacy-section ul,
+.privacy-section ol {
+    margin: 0.5rem 0 1.2rem 1.5rem;
+    color: var(--text-light);
+    line-height: 1.8;
+}
+
+.privacy-section ul li,
+.privacy-section ol li {
+    margin-bottom: 0.4rem;
+}
+
+.privacy-section strong {
+    color: var(--text-dark);
+}
+
+.privacy-section code {
+    background: var(--gray-100);
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 0.9em;
+    color: var(--primary-color);
+}
+
+.privacy-section a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.privacy-section a:hover {
+    text-decoration: underline;
+}
+
+.privacy-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 1rem 0 1.5rem;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: var(--shadow-sm);
+}
+
+.privacy-table thead {
+    background: linear-gradient(135deg, var(--primary-color), #1e40af);
+    color: white;
+}
+
+.privacy-table th {
+    padding: 12px 16px;
+    text-align: left;
+    font-weight: 600;
+    font-size: 0.95rem;
+}
+
+.privacy-table td {
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--gray-200);
+    color: var(--text-light);
+    font-size: 0.95rem;
+}
+
+.privacy-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.privacy-table tbody tr:nth-child(even) {
+    background: var(--gray-100);
+}
+
+.privacy-note {
+    background: rgba(37, 99, 235, 0.05);
+    border-left: 4px solid var(--primary-color);
+    padding: 1rem 1.5rem;
+    border-radius: 0 12px 12px 0;
+    margin: 1rem 0;
+}
+
+.privacy-note p {
+    margin-bottom: 0;
+    color: var(--text-dark);
+}
+
+.privacy-contact-box {
+    background: linear-gradient(135deg, #eff6ff, #f8fafc);
+    border: 1px solid var(--gray-200);
+    border-radius: 16px;
+    padding: 1.5rem 2rem;
+    margin-top: 2rem;
+    text-align: center;
+}
+
+.privacy-contact-box a {
+    color: var(--primary-color);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.privacy-contact-box a:hover {
+    text-decoration: underline;
+}
+
+.toc {
+    background: var(--bg-light);
+    border: 1px solid var(--gray-200);
+    border-radius: 16px;
+    padding: 1.5rem 2rem;
+    margin-bottom: 2.5rem;
+}
+
+.toc h3 {
+    margin: 0 0 1rem;
+    font-size: 1.1rem;
+    color: var(--text-dark);
+}
+
+.toc ol {
+    margin: 0;
+    padding-left: 1.5rem;
+    color: var(--text-light);
+    line-height: 2;
+}
+
+.toc ol li a {
+    color: var(--primary-color);
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.toc ol li a:hover {
+    text-decoration: underline;
+}
+
+/* 应用入口 / 登录说明：操作按钮与信息卡片 */
+.doc-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+    margin: 2rem 0 1rem;
+    position: relative;
+    z-index: 1;
+}
+
+.doc-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0.85rem 1.8rem;
+    border-radius: 50px;
+    font-weight: 600;
+    font-size: 1rem;
+    text-decoration: none;
+    color: var(--white);
+    background: var(--primary-color);
+    box-shadow: var(--shadow-md);
+    transition: var(--transition);
+}
+
+.doc-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-lg);
+}
+
+.doc-btn.doc-btn-outline {
+    background: var(--white);
+    color: var(--primary-color);
+    border: 1px solid var(--gray-300);
+}
+
+.doc-btn.doc-btn-chrome {
+    background: var(--chrome-color);
+}
+
+.doc-btn.doc-btn-edge {
+    background: var(--edge-color);
+}
+
+.doc-card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.2rem;
+    margin: 1.5rem 0;
+}
+
+.doc-card {
+    background: var(--bg-light);
+    border: 1px solid var(--gray-200);
+    border-radius: 16px;
+    padding: 1.4rem 1.6rem;
+}
+
+.doc-card i {
+    color: var(--primary-color);
+    font-size: 1.4rem;
+    margin-bottom: 0.6rem;
+}
+
+.doc-card h3 {
+    font-size: 1.1rem;
+    margin: 0 0 0.5rem;
+    color: var(--text-dark);
+}
+
+.doc-card p {
+    margin: 0;
+    color: var(--text-light);
+    font-size: 0.95rem;
+    line-height: 1.7;
+}
+
+@media (max-width: 768px) {
+    .privacy-page-hero { padding: 3rem 5% 2rem; }
+    .privacy-page-hero h1 { font-size: 2rem; }
+    .privacy-container { padding: 2rem 1.2rem 3rem; }
+    .privacy-table { font-size: 0.85rem; }
+    .privacy-table th, .privacy-table td { padding: 8px 10px; }
 }

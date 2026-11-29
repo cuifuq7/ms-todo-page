@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>应用入口与登录方式 · ToDo Hub</title>
+    <meta name="description" content="ToDo Hub 应用入口：Chrome / Edge 扩展与离线包下载，以及在扩展内使用 Google 或 Microsoft 账号登录的完整说明。本页无需注册、无需登录即可浏览。">
+    <meta name="keywords" content="ToDo Hub, Google Tasks, 新标签页, 浏览器扩展, 应用入口, 登录方式">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" href="../img/logo/logo.png">
+    <link rel="apple-touch-icon" href="../img/logo/logo.png">
+    <link rel="stylesheet" href="../css/awesome-6.7.2.css">
+    <link rel="stylesheet" href="../css/page.css">
+</head>
+<body>
+<div id="nav-placeholder"></div>
+
+<section class="privacy-page-hero">
+    <div class="shield-icon"><i class="fa-solid fa-download"></i></div>
+    <h1 data-i18n="app-page-title">应用入口</h1>
+    <div class="meta">
+        <span><i class="fa-solid fa-lock-open"></i> <span data-i18n="app-page-nologin">本页无需登录即可浏览</span></span>
+        <span><i class="fa-solid fa-puzzle-piece"></i> <span data-i18n="app-page-form">浏览器扩展形态</span></span>
+    </div>
+    <div class="doc-actions">
+        <a href="https://chromewebstore.google.com/detail/icmnmeceeheemlmbmolfendmiieabiac" class="doc-btn doc-btn-chrome" target="_blank" rel="noopener">
+            <i class="fa-brands fa-chrome"></i> <span data-i18n="btn-chrome">Chrome 商店</span>
+        </a>
+        <a href="https://microsoftedge.microsoft.com/addons/detail/mstodo/aoodkfaickihogbaooannechhccggnbp" class="doc-btn doc-btn-edge" target="_blank" rel="noopener">
+            <i class="fa-brands fa-edge"></i> <span data-i18n="btn-edge">Edge 商店</span>
+        </a>
+        <a href="../files/MS-ToDo_Hub.crx" class="doc-btn doc-btn-outline" download>
+            <i class="fa-solid fa-download"></i> <span data-i18n="btn-crx">离线版下载</span>
+        </a>
+    </div>
+</section>
+
+<section class="app-about" id="entry">
+    <div class="app-about-inner">
+        <div class="app-about-head">
+            <span class="app-about-badge"><i class="fa-solid fa-circle-info"></i> 应用入口与登录方式</span>
+            <h2 data-i18n="app-entry-title">如何获取并登录 ToDo Hub</h2>
+            <p class="app-about-lead">ToDo Hub 以浏览器扩展的形式提供，没有独立的网页版应用，也不需要在本站注册账号。<strong>本站所有页面均可公开访问。</strong></p>
+            <p class="app-about-lead app-about-lead-en">ToDo Hub is delivered as a browser extension. There is no separate web app and no account registration on this site. <strong>Every page on this site is publicly accessible.</strong></p>
+        </div>
+        <div class="app-about-grid">
+            <div class="app-about-block" lang="zh-CN">
+                <h3><i class="fa-solid fa-list-check"></i> 中文说明</h3>
+                <ul>
+                    <li><strong>产品形态：</strong>Chrome / Edge 浏览器扩展（Manifest V3），安装后接管新标签页，提供待办、桌面小组件、RSS、思维导图与数据看板。</li>
+                    <li><strong>安装方式：</strong>通过 Chrome 应用商店或 Edge 加载项商店安装；国内网络环境可使用本页提供的离线安装包。</li>
+                    <li><strong>登录位置：</strong>登录发生在扩展内部。打开扩展的新标签页，点击登录按钮，浏览器会跳转到 Google 或 Microsoft 的官方授权页面，授权完成后自动返回扩展。</li>
+                    <li><strong>本站不提供登录：</strong>本站是公开的介绍与合规页面，没有账号密码注册入口，也不会把访问者重定向到登录页。</li>
+                    <li><strong>数据用途：</strong>授权后，扩展仅读写您自己的任务列表并显示账号基本资料；详见<a href="../privacy/">隐私权政策</a>。</li>
+                </ul>
+            </div>
+            <div class="app-about-block" lang="en">
+                <h3><i class="fa-solid fa-list-check"></i> English</h3>
+                <ul>
+                    <li><strong>Product form:</strong> a Chrome / Edge extension (Manifest V3) that replaces the new tab page with tasks, desktop widgets, RSS, mind maps and a dashboard.</li>
+                    <li><strong>Installation:</strong> install from the Chrome Web Store or Edge Add-ons; an offline package is available on this page for restricted networks.</li>
+                    <li><strong>Where sign-in happens:</strong> inside the extension. Open its new tab page, click Sign in, and your browser opens the official Google or Microsoft consent screen; you return to the extension after granting access.</li>
+                    <li><strong>No sign-in on this site:</strong> this website is a public information and compliance site. It has no password registration and never redirects visitors to a sign-in wall.</li>
+                    <li><strong>Data use:</strong> after authorization the extension only reads and writes your own task lists and displays basic profile info. See the <a href="../privacy/">Privacy Policy</a>.</li>
+                </ul>
+            </div>
+        </div>
+        <p class="app-about-links">
+            <a href="../privacy/"><i class="fa-solid fa-lock"></i> 隐私权政策 / Privacy Policy</a>
+            <a href="../terms/"><i class="fa-solid fa-file-contract"></i> 服务条款 / Terms of Service</a>
+            <a href="../login/"><i class="fa-solid fa-right-to-bracket"></i> 登录说明 / Sign-in Guide</a>
+            <a href="../"><i class="fa-solid fa-house"></i> 返回首页 / Home</a>
+        </p>
+    </div>
+</section>
+
+<div id="footer-placeholder"></div>
+
+<script src="../js/common.js"></script>
+<script>
+    extendI18n({
+        'zh': {
+            'app-page-title': '应用入口',
+            'app-page-nologin': '本页无需登录即可浏览',
+            'app-page-form': '浏览器扩展形态',
+            'app-entry-title': '如何获取并登录 ToDo Hub',
+            'btn-chrome': 'Chrome 商店',
+            'btn-edge': 'Edge 商店',
+            'btn-crx': '离线版下载'
+        },
+        'en': {
+            'app-page-title': 'App Entry',
+            'app-page-nologin': 'No sign-in required to view this page',
+            'app-page-form': 'Browser extension',
+            'app-entry-title': 'How to get and sign in to ToDo Hub',
+            'btn-chrome': 'Chrome Web Store',
+            'btn-edge': 'Edge Add-ons',
+            'btn-crx': 'Offline package'
+        }
+    });
+</script>
+</body>
+</html>

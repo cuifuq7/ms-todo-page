@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>登录说明 · ToDo Hub</title>
+    <meta name="description" content="ToDo Hub 登录说明：本站无需登录即可浏览全部产品信息，登录在浏览器扩展内通过 Google 或 Microsoft 官方授权完成。">
+    <meta name="robots" content="noindex, follow">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    <link rel="icon" type="image/png" href="../img/logo/logo.png">
+    <link rel="apple-touch-icon" href="../img/logo/logo.png">
+    <link rel="stylesheet" href="../css/awesome-6.7.2.css">
+    <link rel="stylesheet" href="../css/page.css">
+</head>
+<body>
+<div id="nav-placeholder"></div>
+
+<section class="privacy-page-hero">
+    <div class="shield-icon"><i class="fa-solid fa-right-to-bracket"></i></div>
+    <h1 data-i18n="login-page-title">登录说明</h1>
+    <div class="meta">
+        <span><i class="fa-solid fa-lock-open"></i> <span data-i18n="login-page-nologin">本页无需登录即可打开</span></span>
+        <span><i class="fa-solid fa-shield-halved"></i> <span data-i18n="login-page-oauth">官方 OAuth 授权</span></span>
+    </div>
+</section>
+
+<section class="app-about" id="signin">
+    <div class="app-about-inner">
+        <div class="app-about-head">
+            <span class="app-about-badge"><i class="fa-solid fa-circle-info"></i> 登录入口说明</span>
+            <h2 data-i18n="login-entry-title">登录在浏览器扩展内完成</h2>
+            <p class="app-about-lead">ToDo Hub 没有需要登录才能查看的网页内容。<strong>本站的产品介绍、隐私权政策、服务条款均公开可读</strong>；只有当您在扩展中主动点击登录时，才会跳转到 Google 或 Microsoft 的官方授权页面。</p>
+            <p class="app-about-lead app-about-lead-en">ToDo Hub has no web content that is hidden behind a sign-in wall. <strong>Product information, the Privacy Policy and the Terms of Service are all publicly readable.</strong> A redirect to the official Google or Microsoft consent screen only happens when you actively choose to sign in inside the extension.</p>
+        </div>
+        <div class="app-about-grid">
+            <div class="app-about-block" lang="zh-CN">
+                <h3><i class="fa-solid fa-list-ol"></i> 中文步骤</h3>
+                <ul>
+                    <li><strong>第一步：</strong>从 Chrome 应用商店、Edge 加载项商店或离线安装包安装 ToDo Hub 扩展。</li>
+                    <li><strong>第二步：</strong>打开新标签页，进入扩展的待办或桌面界面。</li>
+                    <li><strong>第三步：</strong>点击登录按钮，选择 Google 账户（或过渡期内的 Microsoft 账户）。</li>
+                    <li><strong>第四步：</strong>在官方授权页确认授权范围（任务读写与基本资料），完成后自动返回扩展。</li>
+                    <li><strong>第五步：</strong>任务开始双向同步；随时可在扩展内退出登录或在账户中撤销授权。</li>
+                </ul>
+            </div>
+            <div class="app-about-block" lang="en">
+                <h3><i class="fa-solid fa-list-ol"></i> English steps</h3>
+                <ul>
+                    <li><strong>Step 1:</strong> install ToDo Hub from the Chrome Web Store, the Edge Add-ons store, or the offline package on this site.</li>
+                    <li><strong>Step 2:</strong> open a new tab to reach the extension's to-do or desktop view.</li>
+                    <li><strong>Step 3:</strong> click Sign in and choose a Google account (or a Microsoft account during the transition period).</li>
+                    <li><strong>Step 4:</strong> review the requested scopes (tasks and basic profile) on the official consent screen; you return to the extension automatically.</li>
+                    <li><strong>Step 5:</strong> two-way sync begins. You can sign out in the extension or revoke access in your account at any time.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="privacy-note">
+            <p><strong>提示：</strong>您在扩展内部登录时输入的账号与密码只提交给 Google 或 Microsoft 官方页面，本站与扩展都不会接触您的密码。<strong>Tip:</strong> credentials entered during sign-in are submitted only to the official Google or Microsoft page; neither this site nor the extension ever sees your password.</p>
+        </div>
+        <p class="app-about-links">
+            <a href="../app/"><i class="fa-solid fa-download"></i> 应用入口 / App Entry</a>
+            <a href="../privacy/"><i class="fa-solid fa-lock"></i> 隐私权政策 / Privacy Policy</a>
+            <a href="../terms/"><i class="fa-solid fa-file-contract"></i> 服务条款 / Terms of Service</a>
+            <a href="../"><i class="fa-solid fa-house"></i> 返回首页 / Home</a>
+        </p>
+    </div>
+</section>
+
+<div id="footer-placeholder"></div>
+
+<script src="../js/common.js"></script>
+<script>
+    extendI18n({
+        'zh': {
+            'login-page-title': '登录说明',
+            'login-page-nologin': '本页无需登录即可打开',
+            'login-page-oauth': '官方 OAuth 授权',
+            'login-entry-title': '登录在浏览器扩展内完成'
+        },
+        'en': {
+            'login-page-title': 'Sign-in Guide',
+            'login-page-nologin': 'This page opens without signing in',
+            'login-page-oauth': 'Official OAuth consent',
+            'login-entry-title': 'Sign-in happens inside the browser extension'
+        }
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+# Cloudflare Pages 旧路径兼容（GitHub Pages 等静态托管会忽略本文件，
+# 旧地址 /privacy.html 由根目录同名兼容页兜底跳转）
+# 说明：/privacy、/terms、/app、/login 均直接对应各自的 index.html，
+# 不做重定向，保证 Google OAuth 品牌配置填写的 URL 直接返回 200。
+/privacy.html  /privacy/  301
+/terms.html    /terms/    301

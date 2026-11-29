@@ -1,6 +1,6 @@
 /**
  * ToDo Hub 官网共享模块
- * 提供子页面（privacy.html / price-tracker.html 等）共用的：
+ * 提供子页面（privacy/ / terms/ / app/ / price-tracker.html 等）共用的：
  *   - 导航栏 HTML
  *   - 页脚 HTML
  *   - 公共 i18n 键（nav / footer）
@@ -26,14 +26,34 @@ window.ABACUS_NAMESPACE = 'mstodo.dpdns.org';
 window.ABACUS_KEY = 'visits';
 window.GOATCOUNTER_CODE = 'mstodohub';
 
+/* ========== 站点根路径 ==========
+ * 子页面可能位于 /privacy/、/terms/、/app/ 等目录，站点也可能部署在二级路径
+ * （如 GitHub Pages 的 /ms-todo-page/），因此 nav/footer 不能写死相对路径。
+ * 由本脚本自身的 URL 反推站点根，使同一份 nav/footer 在任意层级都可用。
+ */
+window.SITE_ROOT = (function() {
+    var src = (document.currentScript && document.currentScript.src) || '';
+    if (!src) {
+        var list = document.getElementsByTagName('script');
+        for (var i = 0; i < list.length; i++) {
+            if (/\/js\/common\.js(\?|$)/.test(list[i].src)) { src = list[i].src; break; }
+        }
+    }
+    if (!src) return '/';
+    return src.replace(/js\/common\.js.*$/, '');
+})();
+
 /* ========== 共享导航栏 HTML ========== */
 window.NAV_HTML = '<nav>' +
-    '<div class="logo"><a href="/"><img src="img/logo/logo.png" alt="ToDo Hub Logo"> ToDo Hub</a></div>' +
+    '<div class="logo"><a href="' + window.SITE_ROOT + '"><img src="' + window.SITE_ROOT + 'img/logo/logo.png" alt="ToDo Hub Logo"> ToDo Hub</a></div>' +
     '<div class="nav-links">' +
-        '<a href="/#features"><i class="fa-solid fa-star"></i> <span data-i18n="nav-features">功能</span></a>' +
-        '<a href="/#showcase"><i class="fa-solid fa-eye"></i> <span data-i18n="nav-showcase">预览</span></a>' +
-        '<a href="/#faq"><i class="fa-solid fa-circle-question"></i> FAQ</a>' +
-        '<a href="price-tracker.html"><i class="fa-solid fa-tags"></i> <span data-i18n="nav-pricetracker">价格跟踪</span></a>' +
+        '<a href="' + window.SITE_ROOT + '#features"><i class="fa-solid fa-star"></i> <span data-i18n="nav-features">功能</span></a>' +
+        '<a href="' + window.SITE_ROOT + '#showcase"><i class="fa-solid fa-eye"></i> <span data-i18n="nav-showcase">预览</span></a>' +
+        '<a href="' + window.SITE_ROOT + '#faq"><i class="fa-solid fa-circle-question"></i> FAQ</a>' +
+        '<a href="' + window.SITE_ROOT + 'app/"><i class="fa-solid fa-download"></i> <span data-i18n="nav-app">应用入口</span></a>' +
+        '<a href="' + window.SITE_ROOT + 'privacy/"><i class="fa-solid fa-lock"></i> <span data-i18n="nav-privacypolicy">隐私政策</span></a>' +
+        '<a href="' + window.SITE_ROOT + 'terms/"><i class="fa-solid fa-file-contract"></i> <span data-i18n="nav-terms">服务条款</span></a>' +
+        '<a href="' + window.SITE_ROOT + 'price-tracker.html"><i class="fa-solid fa-tags"></i> <span data-i18n="nav-pricetracker">价格跟踪</span></a>' +
         '<div class="nav-lang" onclick="toggleLanguage()"><i class="fa-solid fa-globe"></i> <span id="lang-btn-text">English</span></div>' +
     '</div>' +
 '</nav>';
@@ -43,8 +63,11 @@ window.FOOTER_HTML = '<footer>' +
     '<div class="footer-links">' +
         '<a href="https://github.com/cuifuq7/ms-todo" target="_blank"><i class="fa-brands fa-github"></i> <span data-i18n="footer-repo">代码仓库</span></a>' +
         '<a href="https://github.com/cuifuq7/ms-todo/issues" target="_blank"><i class="fa-solid fa-circle-exclamation"></i> <span data-i18n="footer-issue">提交 Issue</span></a>' +
-        '<a href="/"><i class="fa-solid fa-house"></i> <span data-i18n="footer-home">返回首页</span></a>' +
-        '<a href="price-tracker.html"><i class="fa-solid fa-tags"></i> <span data-i18n="footer-pricetracker">价格跟踪</span></a>' +
+        '<a href="' + window.SITE_ROOT + '"><i class="fa-solid fa-house"></i> <span data-i18n="footer-home">返回首页</span></a>' +
+        '<a href="' + window.SITE_ROOT + 'app/"><i class="fa-solid fa-download"></i> <span data-i18n="footer-app">应用入口</span></a>' +
+        '<a href="' + window.SITE_ROOT + 'privacy/"><i class="fa-solid fa-lock"></i> <span data-i18n="footer-privacy">隐私政策</span></a>' +
+        '<a href="' + window.SITE_ROOT + 'terms/"><i class="fa-solid fa-file-contract"></i> <span data-i18n="footer-terms">服务条款</span></a>' +
+        '<a href="' + window.SITE_ROOT + 'price-tracker.html"><i class="fa-solid fa-tags"></i> <span data-i18n="footer-pricetracker">价格跟踪</span></a>' +
         '<a href="https://github.com/cuifuq7" target="_blank"><i class="fa-solid fa-user"></i> <span data-i18n="footer-contact">联系作者</span></a>' +
     '</div>' +
     '<p class="footer-copyright">&copy; 2026 ToDo Hub. <span data-i18n="footer-copy">基于 Google Tasks 与 Microsoft To Do 官方 API 构建，与 Google LLC 及微软公司均无附属关系。</span></p>' +
@@ -59,12 +82,16 @@ window.COMMON_I18N = {
         'nav-faq': 'FAQ',
         'nav-privacypolicy': '隐私政策',
         'nav-pricetracker': '价格跟踪',
+        'nav-app': '应用入口',
+        'nav-terms': '服务条款',
         'footer-repo': '代码仓库',
         'footer-issue': '提交 Issue',
         'footer-contact': '联系作者',
         'footer-home': '返回首页',
+        'footer-app': '应用入口',
         'footer-privacy': '隐私政策',
         'footer-pricetracker': '价格跟踪',
+        'footer-terms': '服务条款',
         'footer-copy': '基于 Google Tasks 与 Microsoft To Do 官方 API 构建，与 Google LLC 及微软公司均无附属关系。',
         'footer-version': '当前版本 v5.5.2.42 | 更新于 2026-10-23',
         'footer-visitors': '本站总访问量 {n} 次'
@@ -75,12 +102,16 @@ window.COMMON_I18N = {
         'nav-faq': 'FAQ',
         'nav-privacypolicy': 'Privacy Policy',
         'nav-pricetracker': 'Price Tracker',
+        'nav-app': 'App',
+        'nav-terms': 'Terms of Service',
         'footer-repo': 'Repository',
         'footer-issue': 'Submit Issue',
         'footer-contact': 'Contact Author',
         'footer-home': 'Back to Home',
+        'footer-app': 'App Entry',
         'footer-privacy': 'Privacy Policy',
         'footer-pricetracker': 'Price Tracker',
+        'footer-terms': 'Terms of Service',
         'footer-copy': 'Built on the official Google Tasks and Microsoft To Do APIs. Not affiliated with Google LLC or Microsoft.',
         'footer-version': 'Version v5.5.2.42 | Updated 2026-10-23',
         'footer-visitors': 'Total page views: {n}'

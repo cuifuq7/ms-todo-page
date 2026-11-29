@@ -31,7 +31,8 @@
         <a href="#theme"><i class="fa-solid fa-palette"></i> <span data-i18n="nav-theme">主题定制</span></a>
         <a href="#privacy"><i class="fa-solid fa-shield"></i> <span data-i18n="nav-privacy">安全隐私</span></a>
         <a href="#faq"><i class="fa-solid fa-circle-question"></i> <span data-i18n="nav-faq">FAQ</span></a>
-        <a href="privacy.html"><i class="fa-solid fa-lock"></i> <span data-i18n="nav-privacypolicy">隐私政策</span></a>
+        <a href="privacy/"><i class="fa-solid fa-lock"></i> <span data-i18n="nav-privacypolicy">隐私政策</span></a>
+        <a href="terms/"><i class="fa-solid fa-file-contract"></i> <span data-i18n="nav-terms">服务条款</span></a>
         <a href="price-tracker.html"><i class="fa-solid fa-tags"></i> <span data-i18n="nav-pricetracker">价格跟踪</span></a>
         <!--        <span class="btn-sponsor-nav" onclick="toggleSponsorModal(true)" data-i18n="nav-sponsor"><i class="fa-solid fa-heart"></i> 资助作者</span>-->
         <!--        <a href="https://github.com/cuifuq7/ms-todo" target="_blank"><i class="fa-brands fa-github"></i> GitHub</a>-->
@@ -54,6 +55,7 @@
         <span class="tagline"><i class="fa-regular fa-heart"></i> <span data-i18n="tagline-emotional">待办 · 桌面 · RSS · 导图 · 看板，一个都不少</span></span>
     </div>
     <p class="subhead" data-i18n="hero-desc">基于 Chrome MV3 的一站式效率平台：Google Tasks 云端同步（微软待办停服过渡支持） · 精美桌面新标签页 · RSS 信息聚合 · 思维导图 · 数据看板 · 天气/时钟/番茄钟/便签/白板小组件 · Local-First 离线优先</p>
+    <p class="hero-notice"><i class="fa-solid fa-lock-open"></i> <span data-i18n="hero-notice">公开产品介绍页：无需注册、无需登录即可浏览全部内容；登录仅在浏览器扩展内进行。</span></p>
     <div class="download-container">
         <a href="https://chromewebstore.google.com/detail/icmnmeceeheemlmbmolfendmiieabiac?utm_source=item-share-cb" class="btn-download btn-chrome" target="_blank">
             <i class="fa-brands fa-chrome"></i> <span data-i18n="btn-chrome">Chrome 商店</span>
@@ -142,10 +144,14 @@
             </div>
         </div>
         <p class="app-about-links">
-            <a href="privacy.html"><i class="fa-solid fa-lock"></i> 隐私权政策 / Privacy Policy</a>
+            <a href="privacy/"><i class="fa-solid fa-lock"></i> 隐私权政策 / Privacy Policy</a>
+            <a href="terms/"><i class="fa-solid fa-file-contract"></i> 服务条款 / Terms of Service</a>
+            <a href="app/"><i class="fa-solid fa-download"></i> 应用入口 / App Entry</a>
+            <a href="login/"><i class="fa-solid fa-right-to-bracket"></i> 登录说明 / Sign-in Guide</a>
             <a href="price-tracker.html"><i class="fa-solid fa-tags"></i> 价格跟踪 / Price Tracker</a>
             <a href="https://chromewebstore.google.com/detail/icmnmeceeheemlmbmolfendmiieabiac" target="_blank" rel="noopener"><i class="fa-brands fa-chrome"></i> Chrome 应用商店 / Web Store</a>
         </p>
+        <p class="app-about-contact"><i class="fa-solid fa-circle-info"></i> 联系方式 / Contact：<a href="https://github.com/cuifuq7/ms-todo-page/issues" target="_blank" rel="noopener">GitHub Issues</a> · <a href="https://github.com/cuifuq7" target="_blank" rel="noopener">GitHub @cuifuq7</a></p>
     </div>
 </section>
 
@@ -605,17 +611,6 @@
     </div>
 </div>
 
-<div class="modal-overlay" id="privacyModal" onclick="if(event.target == this) togglePrivacyModal(false)">
-    <div class="modal-content">
-        <button class="modal-close" onclick="togglePrivacyModal(false)">&times;</button>
-        <h2 style="margin-bottom: 0.5rem;" data-i18n="privacy-title">隐私政策</h2>
-        <p style="color: var(--text-light); font-size: 0.9rem; border-bottom: 1px solid var(--gray-200); padding-bottom: 1rem;" data-i18n="privacy-updated">最后更新：2026年9月28日</p>
-        <div class="privacy-policy-content" id="privacy-policy-text">
-            <!-- 完整隐私政策内容会通过JS动态填充，保留完整内容 -->
-        </div>
-    </div>
-</div>
-
 <div class="modal-overlay" id="sponsorModal" onclick="if(event.target == this) toggleSponsorModal(false)">
     <div class="modal-content">
         <button class="modal-close" onclick="toggleSponsorModal(false)">&times;</button>
@@ -638,7 +633,9 @@
         <a href="https://github.com/cuifuq7/ms-todo" target="_blank"><i class="fa-brands fa-github"></i> <span data-i18n="footer-repo">代码仓库</span></a>
         <a href="https://github.com/cuifuq7/ms-todo/issues" target="_blank"><i class="fa-solid fa-circle-exclamation"></i> <span data-i18n="footer-issue">提交 Issue</span></a>
         <span onclick="toggleSponsorModal(true)"><i class="fa-solid fa-heart"></i> <span data-i18n="nav-sponsor">资助作者</span></span>
-        <a href="privacy.html"><i class="fa-solid fa-lock"></i> <span data-i18n="footer-privacy">隐私政策</span></a>
+        <a href="privacy/"><i class="fa-solid fa-lock"></i> <span data-i18n="footer-privacy">隐私政策</span></a>
+        <a href="terms/"><i class="fa-solid fa-file-contract"></i> <span data-i18n="footer-terms">服务条款</span></a>
+        <a href="app/"><i class="fa-solid fa-download"></i> <span data-i18n="footer-app">应用入口</span></a>
         <a href="price-tracker.html"><i class="fa-solid fa-tags"></i> <span data-i18n="footer-pricetracker">价格跟踪</span></a>
         <a href="https://github.com/cuifuq7" target="_blank"><i class="fa-solid fa-user"></i> <span data-i18n="footer-contact">联系作者</span></a>
     </div>
@@ -659,6 +656,7 @@
             'hero-title': '新标签页待办与效率平台',
             'about-title': '关于本应用',
             'hero-desc': '基于 Chrome MV3 的一站式效率平台：Google Tasks 云端同步（微软待办停服过渡支持） · 精美桌面新标签页 · RSS 信息聚合 · 思维导图 · 数据看板 · 天气/时钟/番茄钟/便签/白板小组件 · Local-First 离线优先',
+            'hero-notice': '公开产品介绍页：无需注册、无需登录即可浏览全部内容；登录仅在浏览器扩展内进行。',
             'btn-chrome': 'Chrome 商店',
             'btn-edge': 'Edge 商店',
             'btn-crx': '离线版下载',
@@ -773,8 +771,6 @@
             's-footer': '感谢每一位支持者的付出 🙏',
             'footer-copy': '基于 Google Tasks 与 Microsoft To Do 官方 API 构建，与 Google LLC 及微软公司均无附属关系。',
             'footer-version': '当前版本 v5.5.2.42 | 更新于 2026-10-23',
-            'privacy-title': '隐私政策',
-            'privacy-updated': '最后更新：2026年3月19日',
             'new-features-title': '🎉 全新功能，效率再升级',
             'new-features-subtitle': '持续迭代，只为更好的待办体验',
             'feature-search-title': '🔍 全站搜索',
@@ -833,6 +829,7 @@
             'hero-title': 'New Tab To-do & Productivity Platform',
             'about-title': 'About This App',
             'hero-desc': 'All-in-one productivity platform based on Chrome MV3: Google Tasks cloud sync (Microsoft To Do supported during its shutdown transition) · Beautiful desktop new tab · RSS aggregator · Mind map · Data dashboard · Weather/Clock/Pomodoro/Notes/Whiteboard widgets · Local-First offline',
+            'hero-notice': 'Public product page: no registration or sign-in required to browse everything. Sign-in happens only inside the browser extension.',
             'btn-chrome': 'Chrome Store',
             'btn-edge': 'Edge Store',
             'btn-crx': 'Offline (CRX)',
@@ -947,8 +944,6 @@
             's-footer': 'Thanks to every supporter 🙏',
             'footer-copy': 'Built on the official Google Tasks and Microsoft To Do APIs. Not affiliated with Google LLC or Microsoft.',
             'footer-version': 'Version v5.5.2.42 | Updated 2026-10-23',
-            'privacy-title': 'Privacy Policy',
-            'privacy-updated': 'Last updated: March 19, 2026',
             'new-features-title': '🎉 New Features, Efficiency Upgraded',
             'new-features-subtitle': 'Continuous iteration for better to-do experience',
             'feature-search-title': '🔍 Global Search',
@@ -1000,36 +995,6 @@
         }
     });
 
-    window.afterUpdate = function() {
-        // 完整隐私政策内容
-        var privacyDiv = document.getElementById('privacy-policy-text');
-        if (privacyDiv) {
-            if (window.currentLang === 'zh') {
-                privacyDiv.innerHTML = `
-                        <h3>一、关于我们</h3><p>本网站是一个产品介绍页面，我们本身<strong>不收集、不存储、不处理任何用户的个人身份信息</strong>。</p>
-                        <h3>二、我们收集的信息</h3><p><strong>我们明确声明：本网站不收集用户的任何个人信息。</strong>您无需注册、登录或提供任何形式的个人资料即可访问本网站。</p>
-                        <h3>三、关于第三方服务</h3><p>虽然我们本身不收集信息，但为了网站的基本运行和安全保障，我们可能会使用以下第三方服务：</p><ul><li><strong>Google AdSense</strong>：可能会在您的浏览器中放置Cookie，以根据您之前的访问情况向您展示个性化广告。Google负责管理这些信息。您可以访问Google的隐私政策了解详情。</li><li><strong>网站服务器日志</strong>：托管服务商可能会自动记录标准服务器日志（如IP地址、浏览器类型），仅用于安全维护和故障排查。</li></ul>
-                        <h3>四、Cookie的使用</h3><p>我们本身不使用Cookie。但Google AdSense可能会设置Cookie以提供相关广告。您可以通过浏览器设置拒绝或管理Cookie。</p>
-                        <h3>五、儿童隐私</h3><p>我们的网站面向普通大众，不会故意收集任何儿童的信息。</p>
-                        <h3>六、您的选择</h3><p>由于我们本身不收集您的任何信息，您无需提出数据访问或删除请求。对于第三方服务，您可以通过Google的广告设置关闭个性化广告。</p>
-                        <h3>七、隐私政策的变更</h3><p>我们可能会不时更新本隐私政策，更新后将在本页面发布。</p>
-                        <h3>八、联系我们</h3><p>如有疑问，欢迎通过GitHub或网站底部的"联系作者"与我们取得联系。</p>
-                    `;
-            } else {
-                privacyDiv.innerHTML = `
-                        <h3>1. About Us</h3><p>This website is a product introduction page. We <strong>do not collect, store, or process any personal information</strong> from users.</p>
-                        <h3>2. Information We Collect</h3><p><strong>We explicitly state: This website does not collect any personal information.</strong> You can access the site without registration or providing any personal data.</p>
-                        <h3>3. Third-Party Services</h3><p>Although we do not collect information ourselves, we may use the following third-party services for basic operation and security:</p><ul><li><strong>Google AdSense</strong>: May place cookies to show personalized ads. Google manages this data. See Google's privacy policy for details.</li><li><strong>Server Logs</strong>: Hosting providers may automatically record standard server logs (e.g., IP, browser type) for security and troubleshooting.</li></ul>
-                        <h3>4. Cookies</h3><p>We do not use cookies ourselves. However, Google AdSense may set cookies. You can manage cookies via browser settings.</p>
-                        <h3>5. Children's Privacy</h3><p>Our site is general audience. We do not knowingly collect information from children.</p>
-                        <h3>6. Your Choices</h3><p>As we collect no data, you don't need to request access or deletion. For third parties, you can opt out of personalized ads via Google's ad settings.</p>
-                        <h3>7. Changes to This Policy</h3><p>We may update this policy; changes will be posted here.</p>
-                        <h3>8. Contact Us</h3><p>Questions? Reach us via GitHub or the "Contact Author" link at the footer.</p>
-                    `;
-            }
-        }
-    };
-
     function toggleVideoModal(show) {
         const modal = document.getElementById('videoModal');
         const video = document.getElementById('xiaoTVideo');
@@ -1047,12 +1012,6 @@
 
     function toggleSponsorModal(show) {
         const modal = document.getElementById('sponsorModal');
-        modal.style.display = show ? 'flex' : 'none';
-        document.body.style.overflow = show ? 'hidden' : '';
-    }
-
-    function togglePrivacyModal(show) {
-        const modal = document.getElementById('privacyModal');
         modal.style.display = show ? 'flex' : 'none';
         document.body.style.overflow = show ? 'hidden' : '';
     }
@@ -1157,7 +1116,6 @@
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
             toggleSponsorModal(false);
-            togglePrivacyModal(false);
             toggleVideoModal(false);
         }
     });
