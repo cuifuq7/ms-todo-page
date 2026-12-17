@@ -15,7 +15,7 @@ alwaysApply: true
 
 | 仓库 | 绝对路径 | 定位 | 部署 |
 |---|---|---|---|
-| 主程序 | `/Users/workspace/lb/ms-todo/ms-todo` | MV3 浏览器扩展（Chrome/Edge/Firefox 同源），全部 UI、本地数据层、Google/微软账号通道、价格与 RSS 功能 | Chrome 商店；`manifest.json` 为版本唯一来源 |
+| 主程序 | `/Users/workspace/lb/ms-todo/ms-todo` | MV3 浏览器扩展（Chrome/Edge 同源），全部 UI、本地数据层、Google/微软账号通道、价格与 RSS 功能 | Chrome 商店；`manifest.json` 为版本唯一来源 |
 | API | `/Users/workspace/lb/ms-todo/ms-todo-api-proxy` | **无状态**代理 Worker：OAuth、天气 / Favicon / Google API 转发、版本检测、IP 查询、活动推广；`/api/user/save` 只做转发壳 | `api.mstodo.dpdns.org`（Cloudflare Worker + Vercel 双通道） |
 | 数据库 | `/Users/workspace/lb/ms-todo/ms-todo-database` | **有状态** Worker + D1，全系统唯一持有 D1 绑定与 Cron Trigger | 同上域按路径分发或独立子域 |
 | 官网 | `/Users/workspace/lb/ms-todo/ms-todo-page` | 静态站：落地页、下载、登录与 OAuth 回调、隐私政策、条款、价格门户 | `mstodo.dpdns.org`（CNAME） |
@@ -30,7 +30,7 @@ alwaysApply: true
 | 后端路由全表 | `ms-todo-api-proxy/app.js` 顶部路由注释 |
 | 数据写入字段清单 | `ms-todo/js/core/api.js`（`/api/user/save` 载荷）↔ `ms-todo-database/core/db.js`（INSERT/UPDATE 与 `initDatabase` 补列） |
 | 官网入口与下载 | `ms-todo-page/index.html`、`CNAME`、`_redirects`、`files/ToDo_Hub.crx` |
-| 多浏览器 manifest 基准 | `ms-todo/spec/manifest/manifest-edge.json`、`manifest-firefox.json`（自检脚本 F4/F5 直接读取，`content_scripts` 须与主 manifest 逐字一致） |
+| 多浏览器 manifest 基准 | `ms-todo/spec/manifest/manifest-edge.json`（自检脚本 F4/F5 直接读取，`content_scripts` 须与主 manifest 逐字一致） |
 | core 三层职责约定 | `ms-todo/spec/core-layers.md`（`js/core/*` 改动的规范来源，§6 为提交前自检项 F1~F6） |
 
 ## 三、改动传播矩阵（命中即必须检查下游）
@@ -45,7 +45,7 @@ alwaysApply: true
 8. **品牌名、slogan、多语言文案** → 扩展 `_locales/{en,fr,ru,zh_CN}/messages.json` 与官网 `index.html` 文案同步，中英文口径一致。
 9. **表结构 / 定时任务** → 只在 `ms-todo-database` 维护；代理仓库**禁止**恢复 `d1_databases` 与 `triggers`（会双写库 / 双跑 cron）。
 10. **图标、截图、物料** → 扩展 `icons/` 与官网 `img/`、`files/`、商店素材保持一致；精灵图切帧 / 归一化 / 调色沿用 `spec/mineq/`（`build.py` 的 204px 身高归一化口径）与 `spec/walk-sprite/build_sprite_sheet.py`，不得另写一套。
-11. **manifest 结构变更**（`content_scripts`、`background`、版本）→ 主 `manifest.json` 与 `spec/manifest/manifest-edge.json`、`manifest-firefox.json` 三份同步：`content_scripts` 必须逐字一致，Firefox 侧 `background` 用 `scripts` 数组而非 `service_worker`，否则 `tools/check-core-layers.js` 的 F4 直接失败。
+11. **manifest 结构变更**（`content_scripts`、`background`、版本）→ 主 `manifest.json` 与 `spec/manifest/manifest-edge.json` 两份同步：`content_scripts` 必须逐字一致，否则 `tools/check-core-layers.js` 的 F4 直接失败。
 
 ## 四、跨仓库操作方式
 
