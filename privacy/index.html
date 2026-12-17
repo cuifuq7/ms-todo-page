@@ -264,7 +264,7 @@
     <h1 data-i18n="privacy-page-title">隐私权政策</h1>
     <div class="meta">
         <span><i class="fa-regular fa-calendar"></i> <span data-i18n="privacy-page-effective">生效日期：2026年11月25日</span></span>
-        <span><i class="fa-regular fa-clock"></i> <span data-i18n="privacy-page-updated">最后更新：2026年11月25日</span></span>
+        <span><i class="fa-regular fa-clock"></i> <span data-i18n="privacy-page-updated">最后更新：2026年12月17日</span></span>
     </div>
 </section>
 
@@ -311,94 +311,126 @@
     <!-- ==================== 中文内容 ==================== -->
     <div class="privacy-section active" id="privacy-zh">
         <h2 id="zh-1">1. 引言</h2>
-        <p>ToDo Hub（以下简称"本扩展"）是一款浏览器扩展，提供 Google Tasks 与 Microsoft To Do 任务管理、桌面新标签页（含网站书签导航）、RSS 信息聚合阅读、思维导图、数据看板、番茄钟计时器、便签和天气小组件功能。本隐私权政策说明我们收集哪些数据、如何使用这些数据，以及我们如何保护您的隐私。</p>
-        <p>由于 Microsoft 已宣布 Microsoft To Do 将于 2027 年 6 月 30 日停止服务，本扩展已完成 Google Tasks 对接，Google 账户为主推登录方式；在微软服务正式关闭前，Microsoft 账户仍可继续使用。当您使用 Google 账户登录时，本扩展对 Google API 的访问遵循 <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API 服务用户数据政策</a>（含有限使用要求），详见第 6 条。</p>
+        <p>ToDo Hub（以下简称"本扩展"）是一款浏览器扩展，提供 Google Tasks 任务管理、桌面新标签页（含网站书签导航）、RSS 信息聚合阅读、思维导图、数据看板、番茄钟计时器、便签、Markdown 文档、白板和价格跟踪功能。同时支持 Microsoft To Do 作为备选任务数据源，并可将现有 Microsoft To Do 数据迁移至 Google Tasks。本隐私权政策说明我们收集哪些数据、如何使用这些数据，以及我们如何保护您的隐私。</p>
+        <p>当您使用 Google 账户登录时，本扩展对 Google API 的访问遵循 <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API 服务用户数据政策</a>（含有限使用要求），详见第 6 条。</p>
         <p>本页面与本站其他页面均可在<strong>无需注册、无需登录</strong>的情况下公开访问；扩展本身也仅在您主动点击登录时才会请求 Google 账号授权，未登录状态下浏览网站不会触发任何 Google 账号数据访问。</p>
 
         <h2 id="zh-2">2. 我们收集的数据</h2>
 
-        <h3>2.1 Google 账户信息（用户主动操作，可选）</h3>
-        <p>当您选择使用 Google 账户登录时，我们通过 Google OAuth 2.0 授权与 Google 用户信息接口访问以下信息，对应的授权范围为 <code>userinfo.email</code> 与 <code>userinfo.profile</code>：</p>
+        <h3>2.1 账户信息（用户主动操作，可选）</h3>
+        <p>您可以使用 Google 账户（默认）或 Microsoft 账户登录，扩展仅访问您明确授权的账户。</p>
+        <p><strong>Google 账户</strong> —— 通过 Google OAuth 2.0 访问，授权范围为 <code>userinfo.email</code> 与 <code>userinfo.profile</code>：</p>
         <ul>
-            <li><strong>电子邮箱地址</strong></li>
-            <li><strong>姓名</strong></li>
+            <li><strong>电子邮箱地址</strong>（email）</li>
+            <li><strong>显示名称</strong>（name）</li>
+            <li><strong>个人头像</strong>（picture）</li>
+        </ul>
+        <p><strong>Microsoft 账户</strong> —— 通过 Microsoft Graph API 访问：</p>
+        <ul>
+            <li><strong>电子邮箱地址</strong>（mail）</li>
+            <li><strong>显示名称</strong>（displayName）</li>
+            <li><strong>名字和姓氏</strong>（givenName、surname）</li>
+            <li><strong>手机号码</strong>（mobilePhone）</li>
             <li><strong>个人头像</strong></li>
         </ul>
         <p><strong>用途：</strong>用于身份认证及在扩展内展示您的用户资料。</p>
-        <p><strong>存储：</strong>这些信息缓存在您的浏览器本地（IndexedDB 和 chrome.storage.local），以便离线使用。</p>
+        <p><strong>存储：</strong>这些信息缓存在您的浏览器本地（IndexedDB 和 chrome.storage.local），以便离线使用；其中电子邮箱、显示名称与扩展版本号每天最多一次同步到我们的后端服务器（见 2.3），个人头像不会离开您的浏览器。</p>
 
-        <h3>2.2 Google Tasks 任务数据（用户主动操作，可选）</h3>
-        <p>登录后，扩展会通过 Google Tasks API（授权范围 <code>https://www.googleapis.com/auth/tasks</code>）读写您的 Google Tasks 数据，包括：</p>
+        <h3>2.2 任务数据（用户主动操作，可选）</h3>
+        <p>登录后，扩展会同步您所选数据源的任务数据，同一时间仅有一个数据源生效。</p>
+        <p><strong>Google Tasks（默认）</strong> —— 通过 Google Tasks API（<code>tasks.googleapis.com</code>）：</p>
         <ul>
-            <li>任务列表</li>
-            <li>任务（标题、备注、完成状态、截止日期、排序以及父子层级/子任务）</li>
+            <li>任务列表、任务及子任务（标题、备注、状态、截止日期、父子关系、排序位置）</li>
+        </ul>
+        <p><strong>Microsoft To Do（备选）</strong> —— 通过 Microsoft Graph API：</p>
+        <ul>
+            <li>待办列表、任务及清单项（标题、状态、截止日期等）</li>
         </ul>
         <p><strong>用途：</strong>提供具有云端同步功能的任务管理服务。</p>
-        <p><strong>存储：</strong>任务数据存储在本地 IndexedDB 中以便离线使用，并与 Google Tasks API 服务器进行双向同步。</p>
+        <p><strong>存储：</strong>任务数据存储在本地 IndexedDB 中以便离线使用（每个数据源使用独立数据库），并与对应提供方的 API 服务器进行双向同步。</p>
 
-        <h3>2.3 Microsoft 账户与 To-Do 数据（过渡期保留，用户主动操作，可选）</h3>
-        <p>在 Microsoft To Do 停止服务前，您仍可选择使用 Microsoft 账户登录。此时我们通过 Microsoft Graph API 访问您的电子邮箱地址、显示名称与个人头像；若授权结果返回手机号码，该字段仅用于本地资料展示。登录后扩展会同步您的 Microsoft To Do 任务数据（待办列表、任务及子任务）。上述数据的用途与存储方式与 2.1、2.2 相同。</p>
-        <p><strong>存储：</strong>本地缓存在 IndexedDB 与 chrome.storage.local，并与 Microsoft Graph API 服务器双向同步。</p>
-
-        <h3>2.4 用户信息同步（用户主动操作，可选）</h3>
-        <p>（登录时，或已登录状态下打开插件的新标签页/桌面页时），以下用户信息会同步到我们的后端服务器（<code>api.mstodo.dpdns.org</code>）：</p>
+        <h3>2.3 用户信息同步（用户主动操作，可选）</h3>
+        <p><strong>本节对两种数据源（Google Tasks 与 Microsoft To Do）均适用。</strong>已登录状态下，每天一次（登录时，或打开插件的新标签页/桌面页时），以下用户信息会同步到我们的后端服务器（<code>api.mstodo.dpdns.org</code>）：</p>
         <ul>
             <li>电子邮箱地址</li>
             <li>显示名称</li>
+            <li>名字和姓氏（仅 Microsoft 账户）</li>
+            <li>手机号码（仅 Microsoft 账户）</li>
             <li>扩展版本号</li>
         </ul>
-        <p><strong>用途：</strong>用于维护用户记录和提供版本支持。该同步每天最多执行一次，且仅在您已登录时进行。</p>
+        <p>该每日同步同时是账号注册请求：某账号首次同步会携带注册标记（<code>Regist_APP_version</code>），之后的同步仅更新最近使用的扩展版本号。同一账号每天只记录一次同步，因此同一浏览器登录过的不同账号会各自同步一次。</p>
+        <p><strong>用途：</strong>用于维护用户记录（账号注册）和提供版本支持。该同步每天最多执行一次，且仅在您已登录时进行。</p>
         <div class="privacy-note">
-            <p><strong>数据控制方：</strong>后端服务器由扩展开发者运营。数据安全存储，不会与第三方共享，也不会用于广告、出售或与本节所述无关的任何目的。</p>
+            <p><strong>数据控制方：</strong>后端服务器由扩展开发者运营。数据安全存储，不会与第三方共享。</p>
         </div>
 
-        <h3>2.5 RSS 订阅（仅本地，可选）</h3>
-        <p>RSS 订阅数据（订阅源 URL、标题、标签、描述）存储在您的浏览器本地。如果您已登录，这些数据可能会同步到您任务账户中的 "Todo-RSS" 列表下（Google Tasks 或 Microsoft To Do，取决于您的登录方式），以实现跨设备同步。</p>
+        <h3>2.4 RSS 订阅（仅本地，可选）</h3>
+        <p>RSS 订阅数据（订阅源 URL、标题、标签、描述）存储在您的浏览器本地。如果您已登录，这些数据可能会同步到您的任务账户（默认 Google Tasks，或 Microsoft To Do）中的 "Todo-RSS" 列表下，以实现跨设备同步。</p>
 
-        <h3>2.6 使用统计（仅本地）</h3>
+        <h3>2.5 使用统计（仅本地）</h3>
         <p>扩展在本地追踪匿名使用统计，包括：</p>
         <ul>
-            <li>操作次数（列表/任务/子任务的新增、编辑、删除、完成）</li>
+            <li>操作次数（列表/任务/子任务的新增、编辑、完成、取消完成、移动、删除）</li>
             <li>API 请求次数</li>
             <li>链接点击次数</li>
         </ul>
         <p><strong>用途：</strong>用于在数据看板中展示您的使用效率洞察。</p>
         <div class="privacy-note">
-            <p><strong>存储：</strong>所有统计数据仅存储在您的浏览器本地存储（chrome.storage.local）中。<strong>不会将任何使用统计数据传输到任何服务器。</strong></p>
+            <p><strong>存储：</strong>统计数据仅存储在您的浏览器本地，位于一个独立的本地 IndexedDB 数据库中，里面只有按日计数器（操作类型 → 次数），不写入任何实体内容（标题、备注、链接）。<strong>不会将任何使用统计数据传输到任何服务器。</strong>由扩展自身发起的写入（RSS / 价格云同步）记在独立的"自动写入"桶里，不会冒充成您的操作。</p>
         </div>
 
-        <h3>2.7 天气数据（可选）</h3>
+        <h3>2.6 天气数据（可选）</h3>
         <p>如果您启用了桌面天气小组件，扩展会直接通过 Open-Meteo API（一个免费的开放天气服务）请求天气预报数据，需要使用您的大致地理坐标（经度/纬度）。城市名称查询使用 BigDataCloud 反向地理编码 API。</p>
         <p><strong>用途：</strong>用于在桌面模式顶栏显示本地天气预报。</p>
-        <p><strong>说明：</strong>地理坐标直接发送至 Open-Meteo 和 BigDataCloud API。我们不会在我们的服务器上收集、存储或处理您的位置数据。天气数据在浏览器本地缓存最多 2 小时，以减少 API 请求。</p>
+        <p><strong>说明：</strong>地理坐标直接发送至 Open-Meteo 和 BigDataCloud API。我们不会在我们的服务器上收集、存储或处理您的位置数据。天气数据在浏览器本地缓存最多 30 分钟，以减少 API 请求。</p>
 
-        <h3>2.8 桌面模式数据（仅本地，可选）</h3>
+        <h3>2.7 桌面模式数据（仅本地，可选）</h3>
         <p>桌面模式在浏览器本地存储以下数据：</p>
         <ul>
             <li>收藏网站（名称、URL、标签、图标、排序）</li>
             <li>搜索引擎偏好</li>
             <li>背景图片设置</li>
-            <li>小组件显示偏好（天气、时钟、每日一言、番茄钟、便签）</li>
-            <li>空闲特效设置（雪花、下雨、樱花、萤火虫）</li>
+            <li>小组件显示偏好（天气、时钟、每日一言、番茄钟、便签、Markdown 文档、白板）</li>
+            <li>空闲特效设置（雪花、下雨、樱花、萤火虫、石封开采、矿工散步）</li>
         </ul>
-        <p><strong>存储：</strong>如果您已登录，收藏网站会同步到您任务账户中的「Todo-Desktop」列表下（Google Tasks 或 Microsoft To Do，取决于您的登录方式），以实现跨设备同步。其他所有桌面设置仅存储在您的浏览器本地存储中。</p>
+        <p><strong>存储：</strong>如果您已登录，收藏网站会同步到您的任务账户（默认 Google Tasks，或 Microsoft To Do）中的「Todo-Desktop」列表下，以实现跨设备同步。其他所有桌面设置仅存储在您的浏览器本地存储中。</p>
 
-        <h3>2.9 便签（仅本地，可选）</h3>
-        <p>便签（文本内容和图片）存储在浏览器本地的专用 IndexedDB 数据库（<code>StickyNotesDB</code>）中。图片以 Blob 数据形式与文本分离存储。</p>
-        <p><strong>存储：</strong>便签数据不会离开您的浏览器，也不会同步到任何服务器。</p>
+        <h3>2.8 便签、Markdown 文档与白板（仅本地，可选）</h3>
+        <p>您自己的创作内容——便签（文本与图片）、Markdown 文档（文本与图片）、白板画布（笔迹与标注）——存储在浏览器本地的专用 IndexedDB 数据库（<code>StickyNotesDB</code>、<code>MarkdownDocsDB</code>、<code>WhiteboardDB</code>）中。图片以 Blob 数据形式与文本分离存储。</p>
+        <p><strong>存储：</strong>这些内容不会离开您的浏览器，也不会同步到任何服务器；退出登录时同样保留，因为它们是您自己的作品而非账号数据。删除方式为卸载本扩展或清除该扩展的浏览器数据。</p>
 
-        <h3>2.10 番茄钟（仅本地，可选）</h3>
+        <h3>2.9 番茄钟（仅本地，可选）</h3>
         <p>番茄钟计时器状态（运行状态、剩余时间、每日完成次数）存储在浏览器本地的 localStorage 中。</p>
         <p><strong>存储：</strong>番茄钟数据不会离开您的浏览器。</p>
 
-        <h3>2.11 数据看板（仅本地）</h3>
-        <p>数据看板基于您的任务数据展示使用效率洞察。所有统计数据（概览计数、完成趋势、状态分布、列表分布）均从 IndexedDB 本地数据实时计算得出。</p>
-        <p><strong>存储：</strong>看板统计数据实时从本地数据计算，不会传输到任何服务器。任务完成日志存储在本地 IndexedDB 中，用于趋势图的精确统计。</p>
+        <h3>2.10 数据看板（仅本地）</h3>
+        <p>数据看板基于您的任务数据展示使用效率洞察。所有统计数据（概览计数、到期分布、完成趋势、列表分布）均从 IndexedDB 本地数据与第 2.5 条所述的本地按日事件计数实时计算得出。</p>
+        <p><strong>存储：</strong>看板统计数据实时从本地数据计算，不会传输到任何服务器。它们保存在独立的本地统计数据库（见第 2.5 条）中；任务完成日志仍留在任务数据库中，用于提供精确的完成时间。</p>
 
-        <h3>2.12 版本检测（可选）</h3>
+        <h3>2.11 版本检测（可选）</h3>
         <p>当您打开桌面设置面板时，桌面模式页面会将当前扩展版本号发送至我们的后端服务器，用于检测当前版本是否仍受支持（多版本白名单比对）。不会发送任何用户标识、账户信息或其他个人数据。</p>
-        <p><strong>用途：</strong>在有新版本可用时提醒您更新扩展。</p>
+        <p><strong>用途：</strong>在新版本可用时提醒您更新扩展。</p>
         <p><strong>说明：</strong>本次检测不会在服务器存储版本号。检测仅在您打开桌面设置时执行，不会进行任何自动后台检测。</p>
+
+        <h3>2.12 从 Microsoft To Do 迁移（用户主动操作，可选）</h3>
+        <p>如果您使用迁移功能，需要同时授权两个账户：Microsoft 账户作为迁移来源（只读），Google 账户作为迁移目标。扩展会读取您的 Microsoft To Do 列表、任务及清单项，并写入您的 Google Tasks 账户。</p>
+        <p><strong>存储：</strong>迁移在您的浏览器内完成，数据在 Microsoft Graph API 与 Google Tasks API 之间直接流转。我们不会在服务器上存储迁移内容；若使用了 Google 中转节点（见第 5 条），Google 侧请求会与常规同步一样经该节点转发。您原有的 Microsoft To Do 数据不会被修改或删除。写入前，扩展会将标题与截止日期与您现有的 Google Tasks 比对，避免产生重复任务。</p>
+
+        <h3>2.13 价格跟踪（用户主动操作，可选）</h3>
+        <p>如果您使用价格跟踪功能，需要由您主动指定要关注的商品页面（例如购物网站的商品详情页）。</p>
+        <p><strong>本地记录的内容：</strong></p>
+        <ul>
+            <li>商品 URL、商品标题、站点域名及其所属平台</li>
+            <li>从页面读到的最新价格</li>
+            <li>每个商品的价格历史序列（时间戳 + 价格），上限 500 个点 / 180 天</li>
+            <li>您的检查频率与通知开关偏好</li>
+        </ul>
+        <p><strong>价格的读取方式：</strong>扩展会打开商品页面（若当前标签页已打开该商品，则直接读取当前页；否则在后台标签页打开），并注入一个<strong>只读</strong>的探针脚本，读取页面上已经渲染出来的价格。扩展不会提交表单、不会登录、不会加入购物车、不会下单。</p>
+        <p><strong>存储：</strong>商品数据与价格历史存储在您的浏览器（<code>chrome.storage.local</code>）。如果您已登录，商品列表可能会同步到您的任务账户（默认 Google Tasks，或 Microsoft To Do）中的「Todo-Price」列表下，以实现跨设备同步；价格历史本身不同步。</p>
+        <p><strong>通知：</strong>当降价幅度达到设定门槛时，扩展会弹出本地系统通知，内容包含商品名称与降价前后的价格。</p>
+        <div class="privacy-note">
+            <p><strong>我们不会收到您的价格跟踪数据。</strong>取价全程在您的浏览器内完成，直接访问您指定的购物站点，我们的服务器不参与价格请求。</p>
+        </div>
 
         <h2 id="zh-3">3. 我们不收集的数据</h2>
         <ul>
@@ -409,17 +441,28 @@
             <li>我们<strong>不</strong>将您的数据出售或分享给第三方用于广告，也不会将 Google 用户数据用于训练人工智能或机器学习模型</li>
             <li>我们<strong>不</strong>使用 Google API 用户数据生成、创建或传播 AI 生成的未经当事人同意的私密图像（NCII）；本扩展不具备任何图像生成能力</li>
             <li>我们<strong>不</strong>将您的数据用于本政策所述以外的任何目的</li>
+            <li>我们<strong>不</strong>在任何购物网站代您下单、提交表单、登录或执行其他操作</li>
         </ul>
 
         <h2 id="zh-4">4. 使用的权限</h2>
+        <p>本扩展声明以下权限与主机访问范围。</p>
         <table class="privacy-table">
-            <thead><tr><th>权限</th><th>用途</th></tr></thead>
+            <thead><tr><th>权限 / 主机</th><th>用途</th></tr></thead>
             <tbody>
-                <tr><td><code>identity</code></td><td>Google 与 Microsoft OAuth 2.0 登录认证</td></tr>
+                <tr><td><code>identity</code></td><td>Google OAuth 2.0 登录（默认）与 Microsoft OAuth 2.0 登录</td></tr>
+                <tr><td><code>identity.email</code></td><td>读取已登录账号的邮箱地址，用于账号登记</td></tr>
                 <tr><td><code>storage</code></td><td>在本地存储任务、设置和令牌</td></tr>
-                <tr><td><code>alarms</code></td><td>安排任务到期提醒</td></tr>
-                <tr><td><code>notifications</code></td><td>显示任务提醒通知</td></tr>
+                <tr><td><code>alarms</code></td><td>安排任务到期提醒与价格周期检查</td></tr>
+                <tr><td><code>notifications</code></td><td>显示任务提醒与降价通知</td></tr>
+                <tr><td><code>search</code></td><td>与浏览器搜索功能集成</td></tr>
+                <tr><td><code>scripting</code></td><td>向您主动选定用于价格跟踪的商品页注入只读取价探针</td></tr>
+                <tr><td><code>sidePanel</code></td><td>展示包含关注商品的价格跟踪侧栏</td></tr>
                 <tr><td><code>content_scripts</code></td><td>在网页上检测 RSS 订阅源（仅只读扫描 <code>&lt;link&gt;</code> 标签）</td></tr>
+                <tr><td><code>https://tasks.googleapis.com/*</code></td><td>Google Tasks API 同步</td></tr>
+                <tr><td><code>https://oauth2.googleapis.com/*</code></td><td>Google 令牌刷新、撤销与令牌信息查询</td></tr>
+                <tr><td><code>https://graph.microsoft.com/*</code></td><td>Microsoft To Do API 同步（可选）</td></tr>
+                <tr><td><code>https://*.dpdns.org/*</code></td><td>自有中转节点（<code>api.mstodo.dpdns.org</code> 与 <code>api.gtodo.dpdns.org</code>）：Google OAuth 授权码交换、令牌刷新与 API 转发</td></tr>
+                <tr><td><code>&lt;all_urls&gt;</code></td><td>在任意网页检测 RSS 订阅源（仅只读扫描 <code>&lt;link&gt;</code> 标签）、读取您选定用于价格跟踪的商品页上已渲染的价格，同时覆盖 Google 用户信息与头像地址</td></tr>
             </tbody>
         </table>
 
@@ -428,14 +471,18 @@
         <table class="privacy-table">
             <thead><tr><th>服务</th><th>使用时机</th><th>共享数据</th></tr></thead>
             <tbody>
-                <tr><td>Google Tasks API (tasks.googleapis.com)</td><td>Google 账户登录后的任务同步</td><td>OAuth 令牌、任务数据</td></tr>
-                <tr><td>Google 身份服务 (accounts.google.com)</td><td>Google 登录与授权</td><td>OAuth 授权信息</td></tr>
-                <tr><td>Google 用户信息接口</td><td>Google 登录后读取基本资料</td><td>OAuth 令牌（返回邮箱、姓名、头像）</td></tr>
-                <tr><td>Microsoft Graph API</td><td>Microsoft 账户登录与任务同步（过渡期）</td><td>OAuth 令牌、任务数据</td></tr>
-                <tr><td>Microsoft 登录 (login.microsoftonline.com)</td><td>Microsoft 账户登录时</td><td>OAuth 授权信息</td></tr>
+                <tr><td>Google Tasks API (tasks.googleapis.com)</td><td>Google 数据源：登录与任务同步</td><td>OAuth 令牌、任务数据</td></tr>
+                <tr><td>Google OAuth (accounts.google.com)</td><td>Google 登录</td><td>OAuth 授权码</td></tr>
+                <tr><td>Google 令牌端点 (oauth2.googleapis.com)</td><td>令牌刷新、撤销与令牌信息查询</td><td>OAuth 令牌、客户端 ID</td></tr>
+                <tr><td>Google 用户信息 (www.googleapis.com)</td><td>用户资料展示</td><td>Access Token</td></tr>
+                <tr><td>Google 头像图片 (lh3–lh6.googleusercontent.com)</td><td>头像展示</td><td>图片 URL</td></tr>
+                <tr><td>Microsoft Graph API (graph.microsoft.com)</td><td>Microsoft 数据源：登录与任务同步</td><td>OAuth 令牌、任务数据</td></tr>
+                <tr><td>Microsoft 登录 (login.microsoftonline.com)</td><td>Microsoft 登录</td><td>OAuth 授权信息</td></tr>
                 <tr><td>Open-Meteo API</td><td>天气小组件（直连，无代理）</td><td>地理坐标</td></tr>
                 <tr><td>BigDataCloud API</td><td>反向地理编码（城市名称查询）</td><td>地理坐标</td></tr>
-                <tr><td>Google Favicon 服务</td><td>网站图标（通过我们的代理）</td><td>网站域名</td></tr>
+                <tr><td>Google Favicon 服务</td><td>网站图标（通过自有中转节点）</td><td>网站域名</td></tr>
+                <tr><td>自有中转节点 (api.mstodo.dpdns.org / api.gtodo.dpdns.org)</td><td>Google 中转模式（中国大陆长期使用时）：OAuth 授权码交换、令牌刷新与 Google API 请求经这些节点转发</td><td>OAuth 授权码、令牌，以及被转发的请求 URL 与请求头</td></tr>
+                <tr><td>您选定用于价格跟踪的购物站点（如 jd.com、taobao.com、tmall.com、amazon.com、ebay.com）</td><td>价格跟踪：读取商品页上已渲染的价格</td><td>商品页请求本身（由您的浏览器或后台标签页发出）；不发送订单与账号数据</td></tr>
             </tbody>
         </table>
         <div class="privacy-note">
@@ -456,28 +503,35 @@
             <li>不将 Google 用户数据用于确定信用度、放贷目的或与之相关的用途；</li>
             <li>不允许人工读取 Google 用户数据，除非：您对特定数据作出明确同意、出于安全目的（如调查滥用行为）确有必要，或法律强制要求。</li>
         </ul>
-        <p>我们仅在本政策明确说明的范围内与我们的后端服务器共享 Google 用户数据（电子邮箱地址、显示名称、扩展版本号，见第 2.4 条），该等共享同样受上述有限使用要求约束。更多关于 Google 如何处理数据的信息，请参阅 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 隐私权政策</a>。</p>
+        <p>我们仅在本政策明确说明的范围内与我们的后端服务器共享 Google 用户数据（电子邮箱地址、显示名称、扩展版本号，见第 2.3 条），该等共享同样受上述有限使用要求约束。更多关于 Google 如何处理数据的信息，请参阅 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google 隐私权政策</a>。</p>
 
         <h2 id="zh-7">7. 数据安全</h2>
         <ul>
-            <li>OAuth 令牌（Google 与 Microsoft 的 Access Token、Refresh Token）存储在您的浏览器本地，除对应的官方认证端点及用于完成授权码交换的 OAuth 代理 Worker 外，不会传输到任何其他服务器。</li>
-            <li>所有 API 通信均使用 HTTPS 加密。</li>
-            <li>我们的后端服务器（<code>api.mstodo.dpdns.org</code>）使用 HMAC-SHA256 签名验证来确保请求完整性。</li>
+            <li>OAuth 令牌（Access Token、Refresh Token）存储在您的浏览器本地，仅传输至 Google 或 Microsoft 自身的认证与 API 端点；使用中转模式时会额外传输至我们的中转节点。</li>
+            <li>所有 API 通信均使用 HTTPS 加密，包括经中转节点转发的请求。</li>
+            <li>经中转节点转发的请求会携带 <code>X-API-Key</code> 请求头，以便节点拒绝未授权的客户端。中转节点不会在其数据库中持久化任务内容或令牌，其数据库仅存储第 2.3 条所述的账户记录（两种数据源）。</li>
+            <li>第 2.3 条所述的账户记录接口额外使用 HMAC-SHA256 签名验证来确保请求完整性。</li>
         </ul>
 
         <h2 id="zh-8">8. 数据保留与删除</h2>
         <p>所有本地存储的数据（任务、令牌、设置、统计）均存储在您的浏览器中，您可以随时通过以下方式删除：</p>
         <ul>
             <li>卸载本扩展</li>
-            <li>使用扩展内的"退出登录"功能（将清除本地令牌与账户信息）</li>
+            <li>使用扩展内的"退出登录"功能（将清除所有本地数据）</li>
             <li>清除该扩展的浏览器数据</li>
+        </ul>
+        <p>此外：</p>
+        <ul>
+            <li>使用统计（第 2.5 条）存放在独立的本地统计数据库中，<strong>退出登录时会刻意保留</strong>，因为它是设备级的使用记录而不是任务内容；卸载本扩展或清除该扩展的浏览器数据即可将其删除。</li>
+            <li>您的创作内容（便签、Markdown 文档、白板）同样在退出登录时保留，删除方式为卸载本扩展或清除该扩展的浏览器数据。</li>
+            <li>价格跟踪的商品列表与价格历史存放在浏览器本地，删除方式为在价格跟踪界面移除对应商品，或清除该扩展的浏览器数据。</li>
         </ul>
         <p>您也可以随时撤销本扩展对账户的访问授权：</p>
         <ul>
             <li>Google：前往 <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">Google 账号第三方访问权限</a>，移除 ToDo Hub 的访问权限；撤销后我们将无法继续访问您的 Google 用户数据。</li>
             <li>Microsoft：前往 <a href="https://account.live.com/consent/Manage" target="_blank" rel="noopener">Microsoft 应用与服务的授权管理</a> 移除授权。</li>
         </ul>
-        <p>服务器端的用户记录（电子邮箱地址、显示名称、扩展版本号）可通过联系我们申请删除（见第 10 条），我们将在核实后及时删除。</p>
+        <p>服务器端的用户记录可通过联系我们申请删除（见第 10 条），我们将在核实后及时删除。</p>
 
         <h2 id="zh-9">9. 政策变更</h2>
         <p>我们可能会不时更新本隐私权政策。更新后的版本将在扩展商店页面和/或我们的项目仓库中发布，并同步更新页首的生效日期与最后更新日期。若变更涉及 Google 用户数据的使用方式，我们会在生效前通过扩展内提示或商店页面公告予以说明。</p>
@@ -493,94 +547,126 @@
     <!-- ==================== English Content ==================== -->
     <div class="privacy-section" id="privacy-en">
         <h2 id="en-1">1. Introduction</h2>
-        <p>ToDo Hub ("the Extension") is a browser extension that provides task management for Google Tasks and Microsoft To Do, a desktop new tab page with website bookmarks, an RSS feed reader, mind map, data dashboard, pomodoro timer, sticky notes, and weather widget. This Privacy Policy explains what data we collect, how we use it, and how we protect your privacy.</p>
-        <p>Because Microsoft has announced that Microsoft To Do will be discontinued on June 30, 2027, the Extension now supports Google Tasks, with Google accounts as the primary sign-in method; Microsoft accounts remain available until Microsoft's service is shut down. When you sign in with a Google account, the Extension's use of Google APIs complies with the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a>, including the Limited Use requirements (see Section 6).</p>
+        <p>ToDo Hub ("the Extension") is a browser extension that provides Google Tasks task management, desktop new tab page with website bookmarks, RSS feed reader, mind map, data dashboard, pomodoro timer, sticky notes, Markdown documents, whiteboard, and price tracking. Microsoft To Do is also supported as an alternative task source, and existing Microsoft To Do data can be migrated into Google Tasks. This Privacy Policy explains what data we collect, how we use it, and how we protect your privacy.</p>
+        <p>When you sign in with a Google account, the Extension's use of Google APIs complies with the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener">Google API Services User Data Policy</a>, including the Limited Use requirements (see Section 6).</p>
         <p>This page, like the rest of this website, is publicly accessible <strong>without registration or sign-in</strong>. The Extension only requests Google authorization when you actively click sign-in; simply browsing this website never triggers access to your Google account data.</p>
 
         <h2 id="en-2">2. Data We Collect</h2>
 
-        <h3>2.1 Google Account Information (User-Initiated, Optional)</h3>
-        <p>When you choose to log in with your Google account, we access the following information through Google OAuth 2.0 authorization and Google's user info endpoints, using the <code>userinfo.email</code> and <code>userinfo.profile</code> scopes:</p>
+        <h3>2.1 Account Information (User-Initiated, Optional)</h3>
+        <p>You may sign in with a Google account (default) or a Microsoft account. The extension only accesses the account you explicitly authorize.</p>
+        <p><strong>Google account</strong> — accessed through Google OAuth 2.0 with the <code>userinfo.email</code> and <code>userinfo.profile</code> scopes:</p>
         <ul>
-            <li><strong>Email address</strong></li>
-            <li><strong>Name</strong></li>
-            <li><strong>Profile picture</strong></li>
+            <li><strong>Email address</strong> (email)</li>
+            <li><strong>Display name</strong> (name)</li>
+            <li><strong>Profile photo</strong> (picture)</li>
+        </ul>
+        <p><strong>Microsoft account</strong> — accessed through the Microsoft Graph API:</p>
+        <ul>
+            <li><strong>Email address</strong> (mail)</li>
+            <li><strong>Display name</strong> (displayName)</li>
+            <li><strong>Given name and surname</strong> (givenName, surname)</li>
+            <li><strong>Mobile phone number</strong> (mobilePhone)</li>
+            <li><strong>Profile photo</strong></li>
         </ul>
         <p><strong>Purpose:</strong> To authenticate your identity and display your user profile within the extension.</p>
-        <p><strong>Storage:</strong> This information is cached locally in your browser (IndexedDB and chrome.storage.local) for offline access.</p>
+        <p><strong>Storage:</strong> This information is cached locally in your browser (IndexedDB and chrome.storage.local) for offline access. Your email address, display name, and the extension version are also synced to our backend server at most once per day (see Section 2.3); profile photos never leave your browser.</p>
 
-        <h3>2.2 Google Tasks Data (User-Initiated, Optional)</h3>
-        <p>When logged in, the extension reads and writes your Google Tasks data through the Google Tasks API (scope <code>https://www.googleapis.com/auth/tasks</code>), including:</p>
+        <h3>2.2 Task Data (User-Initiated, Optional)</h3>
+        <p>When logged in, the extension synchronizes task data for the data source you have selected. Only one data source is active at a time.</p>
+        <p><strong>Google Tasks (default)</strong> — through the Google Tasks API (<code>tasks.googleapis.com</code>):</p>
         <ul>
-            <li>Task lists</li>
-            <li>Tasks (titles, notes, completion status, due dates, ordering, and parent/child hierarchy)</li>
+            <li>Task lists, tasks, and subtasks (titles, notes, statuses, due dates, parent relationships, sort positions)</li>
+        </ul>
+        <p><strong>Microsoft To Do (alternative)</strong> — through the Microsoft Graph API:</p>
+        <ul>
+            <li>Todo lists, tasks, and checklist items (titles, statuses, due dates, etc.)</li>
         </ul>
         <p><strong>Purpose:</strong> To provide task management functionality with cloud synchronization.</p>
-        <p><strong>Storage:</strong> Task data is stored locally in IndexedDB for offline access and synchronized bidirectionally with Google Tasks API servers.</p>
+        <p><strong>Storage:</strong> Task data is stored locally in IndexedDB for offline access (one database per data source) and synchronized bidirectionally with the corresponding provider's API servers.</p>
 
-        <h3>2.3 Microsoft Account & To-Do Data (Transitional, User-Initiated, Optional)</h3>
-        <p>Until Microsoft To Do is discontinued, you may still sign in with a Microsoft account. In that case we access your email address, display name, and profile picture through the Microsoft Graph API; if a mobile phone number is returned by the authorization result, it is used only for local profile display. The extension then synchronizes your Microsoft To Do data (todo lists, tasks, and subtasks). The purposes and storage practices are the same as in Sections 2.1 and 2.2.</p>
-        <p><strong>Storage:</strong> Cached locally in IndexedDB and chrome.storage.local, and synchronized bidirectionally with Microsoft Graph API servers.</p>
-
-        <h3>2.4 User Information Sync (User-Initiated, Optional)</h3>
-        <p>(upon login, or when opening the extension's new tab / desktop pages while logged in), the following user information is synced to our backend server (<code>api.mstodo.dpdns.org</code>):</p>
+        <h3>2.3 User Information Sync (User-Initiated, Optional)</h3>
+        <p><strong>This section applies to both data sources (Google Tasks and Microsoft To Do).</strong> When you are logged in, once per day (upon login, or when opening the extension's new tab / desktop pages while logged in), the following user information is synced to our backend server (<code>api.mstodo.dpdns.org</code>):</p>
         <ul>
             <li>Email address</li>
             <li>Display name</li>
+            <li>Given name and surname (Microsoft account only)</li>
+            <li>Mobile phone number (Microsoft account only)</li>
             <li>Extension version number</li>
         </ul>
-        <p><strong>Purpose:</strong> To maintain user records and provide version-specific support. This sync occurs at most once per day and only when you are logged in.</p>
+        <p>This daily sync is also the account registration request: the first sync for an account carries the registration marker (<code>Regist_APP_version</code>), later syncs only update the last-seen extension version. Only one sync is recorded per account per day, so different accounts signed in on the same browser are each synced once.</p>
+        <p><strong>Purpose:</strong> To maintain user records (account registration) and provide version-specific support. This sync occurs at most once per day and only when you are logged in.</p>
         <div class="privacy-note">
-            <p><strong>Data Controller:</strong> The backend server is operated by the extension developer. Data is stored securely, is not shared with third parties, and is not used for advertising, sale, or any purpose unrelated to this section.</p>
+            <p><strong>Data Controller:</strong> The backend server is operated by the extension developer. Data is stored securely and is not shared with third parties.</p>
         </div>
 
-        <h3>2.5 RSS Subscriptions (Local Only, Optional)</h3>
-        <p>RSS feed subscriptions (feed URLs, titles, tags, descriptions) are stored locally in your browser. If you are logged in, they may be synchronized to your task account under a dedicated "Todo-RSS" list (Google Tasks or Microsoft To Do, depending on your sign-in method) for cross-device sync.</p>
+        <h3>2.4 RSS Subscriptions (Local Only, Optional)</h3>
+        <p>RSS feed subscriptions (feed URLs, titles, tags, descriptions) are stored locally in your browser. If you are logged in, they may be synchronized to your task account (Google Tasks by default, or Microsoft To Do) under a dedicated "Todo-RSS" list for cross-device sync.</p>
 
-        <h3>2.6 Usage Statistics (Local Only)</h3>
+        <h3>2.5 Usage Statistics (Local Only)</h3>
         <p>The extension tracks anonymous usage statistics locally, including:</p>
         <ul>
-            <li>Counts of operations (list/task/subtask creation, editing, deletion, completion)</li>
+            <li>Counts of operations (list/task/subtask creation, editing, completion, un-completion, moving, deletion)</li>
             <li>API request counts</li>
             <li>Link click counts</li>
         </ul>
         <p><strong>Purpose:</strong> To display a user dashboard with productivity insights.</p>
         <div class="privacy-note">
-            <p><strong>Storage:</strong> All statistics are stored exclusively in your local browser storage (chrome.storage.local). <strong>No usage statistics are transmitted to any server.</strong></p>
+            <p><strong>Storage:</strong> Statistics are stored exclusively on your local browser, in a dedicated local IndexedDB database that holds only per-day counters (operation type → count). No entity content (titles, notes, URLs) is written to it. <strong>No usage statistics are transmitted to any server.</strong> Writes initiated by the extension itself (RSS / price cloud sync) are recorded in a separate "automatic" bucket and are not presented as your actions.</p>
         </div>
 
-        <h3>2.7 Weather Data (Optional)</h3>
+        <h3>2.6 Weather Data (Optional)</h3>
         <p>If you enable the desktop weather widget, the extension requests weather forecast data directly from the Open-Meteo API (a free, open weather service) using your approximate geographic coordinates (latitude/longitude). City name lookup uses the BigDataCloud reverse-geocode API.</p>
         <p><strong>Purpose:</strong> To display local weather forecasts in the desktop mode top bar.</p>
-        <p><strong>Note:</strong> Location coordinates are sent directly to the Open-Meteo and BigDataCloud APIs. We do not collect, store, or process your location data on our servers. Weather data is cached locally in your browser for up to 2 hours to reduce API calls.</p>
+        <p><strong>Note:</strong> Location coordinates are sent directly to the Open-Meteo and BigDataCloud APIs. We do not collect, store, or process your location data on our servers. Weather data is cached locally in your browser for up to 30 minutes to reduce API calls.</p>
 
-        <h3>2.8 Desktop Mode Data (Local Only, Optional)</h3>
+        <h3>2.7 Desktop Mode Data (Local Only, Optional)</h3>
         <p>Desktop mode stores the following data locally in your browser:</p>
         <ul>
             <li>Bookmark websites (names, URLs, tags, icons, sort order)</li>
             <li>Search engine preferences</li>
             <li>Background image settings</li>
-            <li>Widget display preferences (weather, clock, daily quote, pomodoro, sticky notes)</li>
-            <li>Idle effect settings (snow, rain, cherry blossom, firefly)</li>
+            <li>Widget display preferences (weather, clock, daily quote, pomodoro, sticky notes, Markdown documents, whiteboard)</li>
+            <li>Idle effect settings (snow, rain, cherry blossom, firefly, stone-sealed mining, miner stroll)</li>
         </ul>
-        <p><strong>Storage:</strong> If you are logged in, bookmark websites are synchronized to your task account under a dedicated "Todo-Desktop" list (Google Tasks or Microsoft To Do, depending on your sign-in method) for cross-device sync. All other desktop settings are stored exclusively in your local browser storage.</p>
+        <p><strong>Storage:</strong> If you are logged in, bookmark websites are synchronized to your task account (Google Tasks by default, or Microsoft To Do) under a dedicated "Todo-Desktop" list for cross-device sync. All other desktop settings are stored exclusively in your local browser storage.</p>
 
-        <h3>2.9 Sticky Notes (Local Only, Optional)</h3>
-        <p>Sticky notes (text content and images) are stored locally in your browser using a dedicated IndexedDB database (<code>StickyNotesDB</code>). Images are stored as Blob data separately from text.</p>
-        <p><strong>Storage:</strong> Sticky notes data never leaves your browser and is not synchronized to any server.</p>
+        <h3>2.8 Sticky Notes, Markdown Documents and Whiteboard (Local Only, Optional)</h3>
+        <p>Your own creations — sticky notes (text and images), Markdown documents (text and images), and whiteboard canvas data (strokes and annotations) — are stored locally in your browser using dedicated IndexedDB databases (<code>StickyNotesDB</code>, <code>MarkdownDocsDB</code>, <code>WhiteboardDB</code>). Images are stored as Blob data separately from text.</p>
+        <p><strong>Storage:</strong> This content never leaves your browser and is not synchronized to any server. It is also kept when you log out, because it is your own work rather than account data; remove it by uninstalling the extension or clearing its browser data.</p>
 
-        <h3>2.10 Pomodoro Timer (Local Only, Optional)</h3>
+        <h3>2.9 Pomodoro Timer (Local Only, Optional)</h3>
         <p>Pomodoro timer state (running status, remaining time, daily completion count) is stored locally in your browser's localStorage.</p>
         <p><strong>Storage:</strong> Pomodoro data never leaves your browser.</p>
 
-        <h3>2.11 Data Dashboard (Local Only)</h3>
-        <p>The data dashboard displays productivity insights based on your task data. All statistics (overview counts, completion trends, status distribution, list distribution) are computed locally from your IndexedDB data.</p>
-        <p><strong>Storage:</strong> Dashboard statistics are computed in real-time from local data and are never transmitted to any server. Task completion logs are stored locally in IndexedDB for trend chart accuracy.</p>
+        <h3>2.10 Data Dashboard (Local Only)</h3>
+        <p>The data dashboard displays productivity insights based on your task data. All statistics (overview counts, due-date distribution, completion trends, list distribution) are computed locally from your IndexedDB data and from the local per-day event counters described in Section 2.5.</p>
+        <p><strong>Storage:</strong> Dashboard statistics are computed in real-time from local data and are never transmitted to any server. They are kept in a dedicated local statistics database (see Section 2.5); task completion logs remain in the task database and provide exact completion timestamps.</p>
 
-        <h3>2.12 Version Check (Optional)</h3>
+        <h3>2.11 Version Check (Optional)</h3>
         <p>When you open the Desktop Settings panel, the desktop mode page sends the current extension version number to our backend server (<code>api.mstodo.dpdns.org</code>) to check whether the installed version is still supported (multi-version whitelist comparison). No user identifiers, account information, or other personal data are sent.</p>
         <p><strong>Purpose:</strong> To notify you when a newer version is available so you can update the extension.</p>
         <p><strong>Note:</strong> The version number is not stored on the server for this check. The check is only performed when you open Desktop Settings; no automatic background checks are performed.</p>
+
+        <h3>2.12 Migration from Microsoft To Do (User-Initiated, Optional)</h3>
+        <p>If you use the migration feature, you authorize two accounts at the same time: a Microsoft account as the migration source (read-only) and a Google account as the migration target. The extension reads your Microsoft To Do lists, tasks, and checklist items and writes them into your Google Tasks account.</p>
+        <p><strong>Storage:</strong> The transfer happens inside your browser, between the Microsoft Graph API and the Google Tasks API. We do not store the migrated content on our servers; if the Google relay node is in use (see Section 5), Google-side requests are forwarded through it in the same way as normal synchronization. Your original Microsoft To Do data is neither modified nor deleted. Before writing, the extension compares titles and due dates against your existing Google Tasks to avoid creating duplicates.</p>
+
+        <h3>2.13 Price Tracking (User-Initiated, Optional)</h3>
+        <p>If you use the price tracking feature, you explicitly select the product pages you want to watch (for example a product detail page on a shopping site).</p>
+        <p><strong>What is recorded locally:</strong></p>
+        <ul>
+            <li>The product URL, product title, site domain, and the platform it belongs to</li>
+            <li>The latest price read from the page</li>
+            <li>A price history series (timestamp + price) per product, capped at 500 points / 180 days</li>
+            <li>Your check-frequency and notification preferences</li>
+        </ul>
+        <p><strong>How the price is read:</strong> the extension loads the product page (in your current tab when it is already open there, otherwise in a background tab) and injects a <strong>read-only</strong> probe script that reads the price already rendered on the page. The extension never submits forms, signs in, adds to cart, or places an order on the site.</p>
+        <p><strong>Storage:</strong> product data and price history are stored in your browser (<code>chrome.storage.local</code>). If you are logged in, the product list can be synchronized to your task account (Google Tasks by default, or Microsoft To Do) under a dedicated "Todo-Price" list for cross-device sync. Price history itself is not synchronized.</p>
+        <p><strong>Notifications:</strong> when a price drop passes the configured threshold, the extension shows a local system notification. It contains the product name and the old and new prices.</p>
+        <div class="privacy-note">
+            <p><strong>We do not receive your price tracking data.</strong> Price checking runs entirely inside your browser, directly against the shopping sites you selected. Our servers are not involved in price requests.</p>
+        </div>
 
         <h2 id="en-3">3. Data We Do NOT Collect</h2>
         <ul>
@@ -591,17 +677,28 @@
             <li>We do <strong>not</strong> sell or share your data with third parties for advertising, and we do <strong>not</strong> use Google user data to train artificial intelligence or machine learning models</li>
             <li>We do <strong>not</strong> use Google API user data to create, generate or distribute AI-generated non-consensual intimate imagery (NCII); the extension has no image-generation capability at all</li>
             <li>We do <strong>not</strong> use your data for any purpose other than those described in this policy</li>
+            <li>We do <strong>not</strong> place orders, submit forms, log in, or otherwise act on your behalf on any shopping site</li>
         </ul>
 
         <h2 id="en-4">4. Permissions Used</h2>
+        <p>The extension declares the following permissions and host access.</p>
         <table class="privacy-table">
-            <thead><tr><th>Permission</th><th>Purpose</th></tr></thead>
+            <thead><tr><th>Permission / Host</th><th>Purpose</th></tr></thead>
             <tbody>
-                <tr><td><code>identity</code></td><td>Google and Microsoft OAuth 2.0 login</td></tr>
+                <tr><td><code>identity</code></td><td>Google OAuth 2.0 login (default) and Microsoft OAuth 2.0 login</td></tr>
+                <tr><td><code>identity.email</code></td><td>Read the email address of the signed-in account, used for account registration</td></tr>
                 <tr><td><code>storage</code></td><td>Store tasks, settings, and tokens locally</td></tr>
-                <tr><td><code>alarms</code></td><td>Schedule task due reminders</td></tr>
-                <tr><td><code>notifications</code></td><td>Display task reminder notifications</td></tr>
+                <tr><td><code>alarms</code></td><td>Schedule task due reminders and periodic price checks</td></tr>
+                <tr><td><code>notifications</code></td><td>Display task reminder and price-drop notifications</td></tr>
+                <tr><td><code>search</code></td><td>Integrate with the browser's search feature</td></tr>
+                <tr><td><code>scripting</code></td><td>Inject a read-only price probe into the product page you explicitly selected for price tracking</td></tr>
+                <tr><td><code>sidePanel</code></td><td>Show the price-tracking side panel with your watched products</td></tr>
                 <tr><td><code>content_scripts</code></td><td>Detect RSS feeds on web pages (read-only scan for <code>&lt;link&gt;</code> tags only)</td></tr>
+                <tr><td><code>https://tasks.googleapis.com/*</code></td><td>Google Tasks API synchronization</td></tr>
+                <tr><td><code>https://oauth2.googleapis.com/*</code></td><td>Google token refresh, revocation, and token info</td></tr>
+                <tr><td><code>https://graph.microsoft.com/*</code></td><td>Microsoft To Do API synchronization (optional)</td></tr>
+                <tr><td><code>https://*.dpdns.org/*</code></td><td>Our relay nodes (<code>api.mstodo.dpdns.org</code> and <code>api.gtodo.dpdns.org</code>): Google OAuth code exchange, token refresh, and API relay</td></tr>
+                <tr><td><code>&lt;all_urls&gt;</code></td><td>RSS feed detection on any web page (read-only <code>&lt;link&gt;</code> scan), reading the rendered price on product pages you selected for price tracking, and covering Google user-info and avatar endpoints</td></tr>
             </tbody>
         </table>
 
@@ -610,14 +707,18 @@
         <table class="privacy-table">
             <thead><tr><th>Service</th><th>When</th><th>Data Shared</th></tr></thead>
             <tbody>
-                <tr><td>Google Tasks API (tasks.googleapis.com)</td><td>Task sync after Google sign-in</td><td>OAuth tokens, task data</td></tr>
-                <tr><td>Google Identity Services (accounts.google.com)</td><td>Google login & authorization</td><td>OAuth authorization</td></tr>
-                <tr><td>Google user info endpoint</td><td>Basic profile retrieval after login</td><td>OAuth token (returns email, name, picture)</td></tr>
-                <tr><td>Microsoft Graph API</td><td>Microsoft sign-in & task sync (transitional)</td><td>OAuth tokens, task data</td></tr>
-                <tr><td>Microsoft Login (login.microsoftonline.com)</td><td>Microsoft sign-in</td><td>OAuth authorization</td></tr>
+                <tr><td>Google Tasks API (tasks.googleapis.com)</td><td>Google data source: login &amp; task sync</td><td>OAuth tokens, task data</td></tr>
+                <tr><td>Google OAuth (accounts.google.com)</td><td>Google login</td><td>OAuth authorization code</td></tr>
+                <tr><td>Google token endpoints (oauth2.googleapis.com)</td><td>Token refresh, revocation, and token info</td><td>OAuth tokens, client ID</td></tr>
+                <tr><td>Google User Info (www.googleapis.com)</td><td>Profile display</td><td>Access token</td></tr>
+                <tr><td>Google profile images (lh3–lh6.googleusercontent.com)</td><td>Avatar display</td><td>Image URLs</td></tr>
+                <tr><td>Microsoft Graph API (graph.microsoft.com)</td><td>Microsoft data source: login &amp; task sync</td><td>OAuth tokens, task data</td></tr>
+                <tr><td>Microsoft Login (login.microsoftonline.com)</td><td>Microsoft login</td><td>OAuth authorization</td></tr>
                 <tr><td>Open-Meteo API</td><td>Weather widget (direct, no proxy)</td><td>Geographic coordinates</td></tr>
                 <tr><td>BigDataCloud API</td><td>Reverse geocoding (city name lookup)</td><td>Geographic coordinates</td></tr>
-                <tr><td>Google Favicon Service</td><td>Website icons (via our proxy)</td><td>Website domain names</td></tr>
+                <tr><td>Google Favicon Service</td><td>Website icons (via our relay node)</td><td>Website domain names</td></tr>
+                <tr><td>Our relay node (api.mstodo.dpdns.org / api.gtodo.dpdns.org)</td><td>Google relay mode (used for long-term access from mainland China): OAuth code exchange, token refresh, and Google API requests are forwarded through these nodes</td><td>OAuth authorization code, tokens, and the proxied request URL and headers</td></tr>
+                <tr><td>Shopping sites you selected for price tracking (e.g. jd.com, taobao.com, tmall.com, amazon.com, ebay.com)</td><td>Price tracking: reading the price already rendered on product pages</td><td>The product page request itself (issued by your browser or a background tab); no order or account data is sent</td></tr>
             </tbody>
         </table>
         <div class="privacy-note">
@@ -638,28 +739,35 @@
             <li>We do not use Google user data to determine creditworthiness or for lending purposes or related uses;</li>
             <li>We do not allow humans to read Google user data unless: you have given your affirmative consent for specific data, it is necessary for security purposes such as investigating abuse, or it is required by applicable law.</li>
         </ul>
-        <p>We share Google user data with our backend server only to the extent described in this policy (email address, display name, and extension version number, see Section 2.4), and such sharing is subject to the same Limited Use requirements. For more information on how Google handles data, please refer to the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>.</p>
+        <p>We share Google user data with our backend server only to the extent described in this policy (email address, display name, and extension version number, see Section 2.3), and such sharing is subject to the same Limited Use requirements. For more information on how Google handles data, please refer to the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a>.</p>
 
         <h2 id="en-7">7. Data Security</h2>
         <ul>
-            <li>OAuth tokens (Google and Microsoft Access Tokens and Refresh Tokens) are stored locally in your browser and are never transmitted to any server other than the corresponding official authentication endpoints and the OAuth proxy worker used to complete the authorization code exchange.</li>
-            <li>All API communications use HTTPS encryption.</li>
-            <li>Our backend server (<code>api.mstodo.dpdns.org</code>) uses HMAC-SHA256 signature verification to ensure request integrity.</li>
+            <li>OAuth tokens (Access Token, Refresh Token) are stored locally in your browser and are only transmitted to Google's or Microsoft's own authentication and API endpoints, and — when relay mode is active — to our relay node.</li>
+            <li>All API communications use HTTPS encryption, including requests forwarded through our relay node.</li>
+            <li>Requests forwarded through our relay node carry an <code>X-API-Key</code> header so the node can reject unauthorized clients. The relay node does not persist task content or tokens in its database; its database stores only the account records described in Section 2.3 (both data sources).</li>
+            <li>The account-record endpoint described in Section 2.3 additionally uses HMAC-SHA256 signature verification to ensure request integrity.</li>
         </ul>
 
-        <h2 id="en-8">8. Data Retention & Deletion</h2>
+        <h2 id="en-8">8. Data Retention &amp; Deletion</h2>
         <p>All locally stored data (tasks, tokens, settings, statistics) is stored in your browser and can be deleted at any time by:</p>
         <ul>
             <li>Uninstalling the extension</li>
-            <li>Using the "Logout" function within the extension (clears local tokens and account information)</li>
+            <li>Using the "Logout" function within the extension (clears all local data)</li>
             <li>Clearing browser data for the extension</li>
+        </ul>
+        <p>In addition:</p>
+        <ul>
+            <li>Usage statistics (Section 2.5) live in a separate local statistics database and are intentionally <strong>kept when you log out</strong>, because they are a device-level usage record rather than task content; they are removed by uninstalling the extension or clearing its browser data.</li>
+            <li>Your own creations (sticky notes, Markdown documents, whiteboard) are also kept when you log out; remove them by uninstalling the extension or clearing its browser data.</li>
+            <li>Price tracking product lists and price history are stored in your browser; remove them by deleting the product in the price-tracking view, or by clearing the extension's browser data.</li>
         </ul>
         <p>You may also revoke the extension's access to your account at any time:</p>
         <ul>
             <li>Google: visit <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener">Third-party apps &amp; services</a> in your Google Account and remove ToDo Hub's access; once revoked, we can no longer access your Google user data.</li>
             <li>Microsoft: visit <a href="https://account.live.com/consent/Manage" target="_blank" rel="noopener">Apps and services that can access your data</a> and remove the authorization.</li>
         </ul>
-        <p>Server-side user records (email address, display name, and extension version number) can be deleted by contacting us (see Section 10); we will delete them promptly after verification.</p>
+        <p>Server-side user records can be deleted by contacting us (see Section 10); we will delete them promptly after verification.</p>
 
         <h2 id="en-9">9. Changes to This Policy</h2>
         <p>We may update this Privacy Policy from time to time. Updated versions will be published on the extension's store listing and/or our project repository, together with an updated effective date and last-updated date at the top of this page. If a change affects how Google user data is used, we will provide notice through an in-extension prompt or a store listing announcement before it takes effect.</p>
@@ -681,12 +789,12 @@
         'zh': {
             'privacy-page-title': '隐私权政策',
             'privacy-page-effective': '生效日期：2026年11月25日',
-            'privacy-page-updated': '最后更新：2026年11月25日'
+            'privacy-page-updated': '最后更新：2026年12月17日'
         },
         'en': {
             'privacy-page-title': 'Privacy Policy',
             'privacy-page-effective': 'Effective Date: November 25, 2026',
-            'privacy-page-updated': 'Last Updated: November 25, 2026'
+            'privacy-page-updated': 'Last Updated: December 17, 2026'
         }
     });
 

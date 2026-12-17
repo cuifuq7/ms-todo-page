@@ -30,8 +30,8 @@ alwaysApply: true
 | 后端路由全表 | `ms-todo-api-proxy/app.js` 顶部路由注释 |
 | 数据写入字段清单 | `ms-todo/js/core/api.js`（`/api/user/save` 载荷）↔ `ms-todo-database/core/db.js`（INSERT/UPDATE 与 `initDatabase` 补列） |
 | 官网入口与下载 | `ms-todo-page/index.html`、`CNAME`、`_redirects`、`files/ToDo_Hub.crx` |
-| 多浏览器 manifest 基准 | `ms-todo/spec/manifest/manifest-edge.json`（自检脚本 F4/F5 直接读取，`content_scripts` 须与主 manifest 逐字一致） |
-| core 三层职责约定 | `ms-todo/spec/core-layers.md`（`js/core/*` 改动的规范来源，§6 为提交前自检项 F1~F6） |
+| 多浏览器 manifest 基准 | `ms-todo/.OpenSpec/manifest/manifest-edge.json`（自检脚本 F4/F5 直接读取，`content_scripts` 须与主 manifest 逐字一致） |
+| core 三层职责约定 | `ms-todo/.OpenSpec/core-layers.md`（`js/core/*` 改动的规范来源，§6 为提交前自检项 F1~F6） |
 
 ## 三、改动传播矩阵（命中即必须检查下游）
 
@@ -41,11 +41,11 @@ alwaysApply: true
 4. **域名或子域变更** → 五处联动：扩展 `core-config.js`、`manifest.json` 的 `host_permissions`（当前为 `https://*.dpdns.org/*`）、代理 `wrangler.jsonc`、官网 `CNAME` / `_redirects`、Google 与微软 OAuth 的回调地址（扩展 `manifest.json` 的 `oauth2.client_id` 与官网 `auth/callback`）。
 5. **共享密钥**（`MS_TODO_API_KEY`、`MS_TODO_HMAC_SECRET`、`INTERNAL_TOKEN`）→ 代理与数据服务两侧 `wrangler secret` 必须完全一致，否则转发请求 401 或记录到代理出口 IP。密钥只存在于部署侧 secret，**不得写入代码、README、规则或对话输出**。
 6. **活动推广 / 营销位** → 只改 `ms-todo-api-proxy/api/market-sales.js` 的 `PROMOTIONS` 数组，扩展侧按接口消费，不在插件内硬编码活动数据。
-7. **隐私政策 / 条款 / 权限说明** → 多份同步：`ms-todo/spec/PRIVACY.md`、`ms-todo-page/PRIVACY.md`、官网 `privacy/` 与 `terms/` 页面；`manifest.json` 权限变动必须回写隐私政策。
+7. **隐私政策 / 条款 / 权限说明** → 多份同步：`ms-todo/.OpenSpec/PRIVACY.md`、`ms-todo-page/PRIVACY.md`、官网 `privacy/` 与 `terms/` 页面；`manifest.json` 权限变动必须回写隐私政策。
 8. **品牌名、slogan、多语言文案** → 扩展 `_locales/{en,fr,ru,zh_CN}/messages.json` 与官网 `index.html` 文案同步，中英文口径一致。
 9. **表结构 / 定时任务** → 只在 `ms-todo-database` 维护；代理仓库**禁止**恢复 `d1_databases` 与 `triggers`（会双写库 / 双跑 cron）。
-10. **图标、截图、物料** → 扩展 `icons/` 与官网 `img/`、`files/`、商店素材保持一致；精灵图切帧 / 归一化 / 调色沿用 `spec/mineq/`（`build.py` 的 204px 身高归一化口径）与 `spec/walk-sprite/build_sprite_sheet.py`，不得另写一套。
-11. **manifest 结构变更**（`content_scripts`、`background`、版本）→ 主 `manifest.json` 与 `spec/manifest/manifest-edge.json` 两份同步：`content_scripts` 必须逐字一致，否则 `tools/check-core-layers.js` 的 F4 直接失败。
+10. **图标、截图、物料** → 扩展 `icons/` 与官网 `img/`、`files/`、商店素材保持一致；精灵图切帧 / 归一化 / 调色沿用 `ms-todo/.OpenSpec/mineq/`（`build.py` 的 204px 身高归一化口径）与 `ms-todo/.OpenSpec/walk-sprite/build_sprite_sheet.py`，不得另写一套。
+11. **manifest 结构变更**（`content_scripts`、`background`、版本）→ 主 `manifest.json` 与 `ms-todo/.OpenSpec/manifest/manifest-edge.json` 两份同步：`content_scripts` 必须逐字一致，否则 `tools/check-core-layers.js` 的 F4 直接失败。
 
 ## 四、跨仓库操作方式
 
@@ -59,4 +59,4 @@ alwaysApply: true
 2. 逐仓库最小改动，保持各仓库既有代码风格、注释语言与目录约定。
 3. 收尾必须给出「一致性核对」：契约两端是否对齐（如版本号 ↔ 白名单、字段 ↔ 表结构、域名 ↔ 权限 ↔ 回调），以及需要人工执行的部署步骤（`wrangler deploy`、`npm run db:init`、secret 轮换、商店发版）。
 4. 涉及线上不可逆操作（建表、删列、改密钥、发版）时先说明影响再等待确认，不擅自执行。
-5. 改动 `js/**` 或任一 manifest 后必须跑 `node tools/check-core-layers.js`，六项全绿才算完成；`spec/manifest/*` 与 `spec/core-layers.md` 是自检的硬路径依赖，禁止删除或搬家。
+5. 改动 `js/**` 或任一 manifest 后必须跑 `node tools/check-core-layers.js`，六项全绿才算完成；`ms-todo/.OpenSpec/manifest/*` 与 `ms-todo/.OpenSpec/core-layers.md` 是自检的硬路径依赖，禁止删除或搬家。
