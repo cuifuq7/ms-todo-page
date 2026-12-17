@@ -71,7 +71,7 @@ window.FOOTER_HTML = '<footer>' +
         '<a href="https://github.com/cuifuq7" target="_blank"><i class="fa-solid fa-user"></i> <span data-i18n="footer-contact">联系作者</span></a>' +
     '</div>' +
     '<p class="footer-copyright">&copy; 2026 ToDo Hub. <span data-i18n="footer-copy">基于 Google Tasks 与 Microsoft To Do 官方 API 构建，与 Google LLC 及微软公司均无附属关系。</span></p>' +
-    '<p class="footer-copyright" style="margin-top: 0.5rem;" data-i18n="footer-version">当前版本 v5.5.2.42 | 更新于 2026-10-23</p>' +
+    '<p class="footer-copyright" style="margin-top: 0.5rem;" data-i18n="footer-version">当前版本 v5.6.0.3 | 更新于 2026-12-01</p>' +
 '</footer>';
 
 /* ========== 公共 i18n 键（nav / footer） ========== */
@@ -93,7 +93,7 @@ window.COMMON_I18N = {
         'footer-pricetracker': '价格跟踪',
         'footer-terms': '服务条款',
         'footer-copy': '基于 Google Tasks 与 Microsoft To Do 官方 API 构建，与 Google LLC 及微软公司均无附属关系。',
-        'footer-version': '当前版本 v5.5.2.42 | 更新于 2026-10-23',
+        'footer-version': '当前版本 v5.6.0.3 | 更新于 2026-12-01',
         'footer-visitors': '本站总访问量 {n} 次'
     },
     'en': {
@@ -113,7 +113,7 @@ window.COMMON_I18N = {
         'footer-pricetracker': 'Price Tracker',
         'footer-terms': 'Terms of Service',
         'footer-copy': 'Built on the official Google Tasks and Microsoft To Do APIs. Not affiliated with Google LLC or Microsoft.',
-        'footer-version': 'Version v5.5.2.42 | Updated 2026-10-23',
+        'footer-version': 'Version v5.6.0.3 | Updated 2026-12-01',
         'footer-visitors': 'Total page views: {n}'
     }
 };
