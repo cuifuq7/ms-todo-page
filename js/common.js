@@ -18,12 +18,17 @@
  *    清空 ABACUS_NAMESPACE 或 ABACUS_KEY 即关闭页脚访问量显示。
  *    管理地址（重置/改值需 admin key，勿提交到仓库）：
  *    https://abacus.jasoncameron.dev/create | /set | /reset
+ *    “同时在线”复用同一计数器：每次加载向当前 1 分钟时间桶（键前缀 ABACUS_ONLINE_PREFIX）
+ *    打点一次，汇总最近 ABACUS_ONLINE_WINDOW 分钟的桶值作为近似在线人数；
+ *    留空 ABACUS_ONLINE_PREFIX 即关闭在线人数显示。
  * 2. GoatCounter：只做明细分析（Pages / Referer / 设备），不参与页脚展示。
  *    后台 https://mstodohub.goatcounter.com，留空则不发送打点。
  * 说明：两者均不使用 Cookie、不采集个人信息
  */
 window.ABACUS_NAMESPACE = 'mstodo.dpdns.org';
 window.ABACUS_KEY = 'visits';
+window.ABACUS_ONLINE_PREFIX = 'online-';
+window.ABACUS_ONLINE_WINDOW = 5;
 window.GOATCOUNTER_CODE = 'mstodohub';
 
 /* ========== 站点根路径 ==========
@@ -94,6 +99,7 @@ window.COMMON_I18N = {
         'footer-terms': '服务条款',
         'footer-copy': '基于 Google Tasks 与 Microsoft To Do 官方 API 构建，与 Google LLC 及微软公司均无附属关系。',
         'footer-version': '当前版本 v5.6.0.3 | 更新于 2026-12-01',
+        'footer-online': '当前在线 {n} 人',
         'footer-visitors': '本站总访问量 {n} 次'
     },
     'en': {
@@ -114,6 +120,7 @@ window.COMMON_I18N = {
         'footer-terms': 'Terms of Service',
         'footer-copy': 'Built on the official Google Tasks and Microsoft To Do APIs. Not affiliated with Google LLC or Microsoft.',
         'footer-version': 'Version v5.6.0.3 | Updated 2026-12-01',
+        'footer-online': 'Online now: {n}',
         'footer-visitors': 'Total page views: {n}'
     }
 };
@@ -144,20 +151,29 @@ window.getCurrentLang = function() {
 
 /* ========== 访问统计（GoatCounter） ========== */
 window.visitorCount = null;
+window.onlineCount = null;
 
 /**
- * 在页脚插入访问量占位行
+ * 在页脚插入同时在线与总访问量占位行
  * 由 initCommon() 调用，index.html 与子页面共用同一套逻辑
  */
 window.injectVisitorFooter = function() {
-    if (!window.ABACUS_NAMESPACE || !window.ABACUS_KEY) return;
     var footer = document.querySelector('footer');
-    if (!footer || document.getElementById('footer-visitors')) return;
-    var p = document.createElement('p');
-    p.className = 'footer-visitors';
-    p.id = 'footer-visitors';
-    p.innerHTML = '<i class="fa-solid fa-chart-simple"></i> <span id="footer-visitors-text"></span>';
-    footer.appendChild(p);
+    if (!footer) return;
+    if (window.ABACUS_NAMESPACE && window.ABACUS_ONLINE_PREFIX && !document.getElementById('footer-online')) {
+        var po = document.createElement('p');
+        po.className = 'footer-visitors';
+        po.id = 'footer-online';
+        po.innerHTML = '<i class="fa-solid fa-signal"></i> <span id="footer-online-text"></span>';
+        footer.appendChild(po);
+    }
+    if (window.ABACUS_NAMESPACE && window.ABACUS_KEY && !document.getElementById('footer-visitors')) {
+        var p = document.createElement('p');
+        p.className = 'footer-visitors';
+        p.id = 'footer-visitors';
+        p.innerHTML = '<i class="fa-solid fa-chart-simple"></i> <span id="footer-visitors-text"></span>';
+        footer.appendChild(p);
+    }
     window.renderVisitorCount();
 };
 
@@ -169,12 +185,61 @@ window.formatVisitorCount = function(value) {
     return num.toLocaleString(window.currentLang === 'zh' ? 'zh-CN' : 'en-US');
 };
 
-/** 按当前语言渲染访问量文案（语言切换时由 updateContent 触发） */
+/** 按当前语言渲染同时在线与访问量文案（语言切换时由 updateContent 触发） */
 window.renderVisitorCount = function() {
+    var dict = window.i18n[window.currentLang] || {};
+    var onlineText = document.getElementById('footer-online-text');
+    if (onlineText) {
+        var onlineTpl = dict['footer-online'] || '当前在线 {n} 人';
+        onlineText.innerText = onlineTpl.replace('{n}', window.formatVisitorCount(window.onlineCount));
+    }
     var text = document.getElementById('footer-visitors-text');
     if (!text) return;
-    var tpl = (window.i18n[window.currentLang] || {})['footer-visitors'] || '本站总访问量 {n} 次';
+    var tpl = dict['footer-visitors'] || '本站总访问量 {n} 次';
     text.innerText = tpl.replace('{n}', window.formatVisitorCount(window.visitorCount));
+};
+
+/**
+ * 拉取同时在线人数（近似）：按 1 分钟时间桶统计最近 N 分钟内的活跃访客数。
+ * 首次加载时对当前分钟桶执行 /hit（计次并返回最新值），其余桶与后续刷新只读 /get；
+ * Abacus 键有 6 个月滑动过期，历史分钟桶会自动清理。
+ * @param {boolean} doHit - 是否对当前分钟桶计次（初始化 true，定时刷新 false）
+ */
+window.loadOnlineCount = function(doHit) {
+    if (!window.ABACUS_NAMESPACE || !window.ABACUS_ONLINE_PREFIX) return;
+    var total = Math.max(1, Math.min(10, Number(window.ABACUS_ONLINE_WINDOW) || 5));
+    var currentBucket = Math.floor(Date.now() / 60000);
+    var ctrl = typeof AbortController === 'function' ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function() { ctrl.abort(); }, 4000) : null;
+    var base = 'https://abacus.jasoncameron.dev/';
+    var ns = encodeURIComponent(window.ABACUS_NAMESPACE) + '/';
+
+    function fetchBucket(action, bucket) {
+        var opts = { cache: 'no-store' };
+        if (ctrl) opts.signal = ctrl.signal;
+        return fetch(base + action + '/' + ns + encodeURIComponent(window.ABACUS_ONLINE_PREFIX + bucket), opts)
+            .then(function(res) {
+                if (res.status === 404) return 0;
+                if (!res.ok) throw new Error('HTTP ' + res.status);
+                return res.json();
+            })
+            .then(function(data) {
+                return data && data.value != null ? Number(data.value) : null;
+            })
+            .catch(function() { return null; });
+    }
+
+    var tasks = [];
+    for (var i = 0; i < total; i++) {
+        tasks.push(fetchBucket(i === 0 && doHit ? 'hit' : 'get', currentBucket - i));
+    }
+    Promise.all(tasks).then(function(values) {
+        if (timer) clearTimeout(timer);
+        if (!values.some(function(v) { return v != null; })) return;
+        var sum = values.reduce(function(acc, v) { return acc + (v == null ? 0 : v); }, 0);
+        window.onlineCount = sum;
+        window.renderVisitorCount();
+    });
 };
 
 /**
@@ -240,6 +305,19 @@ window.initVisitorCount = function() {
 
     // 2) 页脚实时总量：一次请求同时完成计次与取数
     if (window.ABACUS_NAMESPACE && window.ABACUS_KEY) window.loadVisitorCount();
+
+    // 3) 页脚同时在线人数：分钟时间桶汇总，页面可见时每分钟只读刷新一次窗口
+    if (window.ABACUS_NAMESPACE && window.ABACUS_ONLINE_PREFIX) {
+        window.loadOnlineCount(true);
+        if (!window._onlineTimer) {
+            window._onlineTimer = setInterval(function() {
+                if (!document.hidden) window.loadOnlineCount(false);
+            }, 60000);
+            document.addEventListener('visibilitychange', function() {
+                if (!document.hidden) window.loadOnlineCount(false);
+            });
+        }
+    }
 };
 
 /** 更新所有 [data-i18n] 元素的文本，末尾调用 afterUpdate 钩子 */
