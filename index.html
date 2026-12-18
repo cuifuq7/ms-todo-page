@@ -18,30 +18,7 @@
     <link rel="stylesheet" href="css/page.css">
 </head>
 <body>
-<nav>
-    <div class="logo">
-        <a href="/">
-            <img src="img/logo/logo.png" alt="ToDo Hub Logo">
-            ToDo Hub
-        </a>
-    </div>
-    <div class="nav-links">
-        <a href="#features"><i class="fa-solid fa-star"></i> <span data-i18n="nav-features">功能特性</span></a>
-        <a href="#showcase"><i class="fa-solid fa-eye"></i> <span data-i18n="nav-showcase">界面预览</span></a>
-        <a href="#theme"><i class="fa-solid fa-palette"></i> <span data-i18n="nav-theme">主题定制</span></a>
-        <a href="#privacy"><i class="fa-solid fa-shield"></i> <span data-i18n="nav-privacy">安全隐私</span></a>
-        <a href="#faq"><i class="fa-solid fa-circle-question"></i> <span data-i18n="nav-faq">FAQ</span></a>
-        <a href="privacy/"><i class="fa-solid fa-lock"></i> <span data-i18n="nav-privacypolicy">隐私政策</span></a>
-        <a href="terms/"><i class="fa-solid fa-file-contract"></i> <span data-i18n="nav-terms">服务条款</span></a>
-        <a href="price-tracker.html"><i class="fa-solid fa-tags"></i> <span data-i18n="nav-pricetracker">价格跟踪</span></a>
-        <!--        <span class="btn-sponsor-nav" onclick="toggleSponsorModal(true)" data-i18n="nav-sponsor"><i class="fa-solid fa-heart"></i> 资助作者</span>-->
-        <!--        <a href="https://github.com/cuifuq7/ms-todo" target="_blank"><i class="fa-brands fa-github"></i> GitHub</a>-->
-        <div class="nav-lang" onclick="toggleLanguage()">
-            <i class="fa-solid fa-globe"></i>
-            <span id="lang-btn-text">English</span>
-        </div>
-    </div>
-</nav>
+<div id="nav-placeholder"></div>
 
 <section class="hero">
     <span class="version-badge" data-i18n="version-badge"><i class="fa-solid fa-check-double"></i> 新标签页 · 多合一效率工具</span>
@@ -99,7 +76,7 @@
         <div class="waterfall-item"><i class="fa-solid fa-brain"></i> <span data-i18n="waterfall4">待办变导图，思路更清晰</span></div>
         <div class="waterfall-item"><i class="fa-solid fa-lock"></i> <span data-i18n="waterfall5">二级密码保护敏感列表</span></div>
         <div class="waterfall-item"><i class="fa-solid fa-mobile-screen-button"></i> <span data-i18n="waterfall6">Google Tasks App 无缝同步</span></div>
-        <div class="waterfall-item"><i class="fa-solid fa-image"></i> <span data-i18n="waterfall7">必应每日一图，桌面焕然一新</span></div>
+        <div class="waterfall-item"><i class="fa-solid fa-image"></i> <span data-i18n="waterfall7">Bing / Unsplash 每日一图，桌面焕然一新</span></div>
         <div class="waterfall-item"><i class="fa-solid fa-rss"></i> <span data-i18n="waterfall8">RSS 一键订阅，信息聚合</span></div>
         <div class="waterfall-item"><i class="fa-solid fa-globe"></i> <span data-i18n="waterfall1">无论身在何处，登录永远快人一步</span></div>
         <div class="waterfall-item"><i class="fa-solid fa-rocket"></i> <span data-i18n="waterfall2">百万级任务，依然丝滑</span></div>
@@ -329,7 +306,7 @@
             <h3 data-i18n="showcase-3-title">桌面模式 · 新标签页焕然一新</h3>
             <ul class="showcase-list">
                 <li><i class="fa-regular fa-circle-check"></i>
-                    <div><strong data-i18n="showcase-3-1">4 种背景来源 + 毛玻璃 UI</strong><span data-i18n="showcase-3-1-d"> - 内置壁纸 / 必应每日一图 / 纯色 / 自定义上传</span></div>
+                    <div><strong data-i18n="showcase-3-1">5 种背景来源 + 毛玻璃 UI</strong><span data-i18n="showcase-3-1-d"> - 内置壁纸 / Bing 每日一图 / Unsplash 每日一图 / 纯色 / 自定义上传</span></div>
                 </li>
                 <li><i class="fa-regular fa-circle-check"></i>
                     <div><strong data-i18n="showcase-3-2">6 大搜索引擎 + 天气时钟小组件</strong><span data-i18n="showcase-3-2-d"> - 信息一目了然，随手切换</span></div>
@@ -671,8 +648,6 @@
     // 页面特有 i18n 键（公共键由 common.js 提供）
     extendI18n({
         'zh': {
-            'nav-theme': '主题定制',
-            'nav-privacy': '安全隐私',
             'nav-sponsor': '资助作者',
             'tagline-simple': '新标签，新起点，新世界',
             'tagline-emotional': '待办 · 桌面 · RSS · 导图 · 看板 · 价格，一个都不少',
@@ -806,10 +781,10 @@
             'feature-drag-desc': '任务卡片自由拖拽排序，手动调整优先级，拖拽占位符视觉反馈，顺序自动保存同步。',
             'feature-price-title': '💲 价格跟踪',
             'feature-price-desc': '京东、淘宝、天猫、Amazon、ebay 商品页一键加入关注，侧栏分屏查看详情与历史走势，检查周期 5 分钟 ~ 6 小时自由设定，降价达门槛自动提醒。',
-            'waterfall7': '必应每日一图，桌面焕然一新',
+            'waterfall7': 'Bing / Unsplash 每日一图，桌面焕然一新',
             'waterfall8': 'RSS 一键订阅，信息聚合',
             'f9-t': '桌面每日一图',
-            'f9-d': '必应每日精选壁纸自动更新，也支持自定义背景图。透明度可调，让每次打开新标签页都是视觉享受。',
+            'f9-d': 'Bing / Unsplash 每日精选壁纸自动更新，也支持自定义背景图。透明度可调，让每次打开新标签页都是视觉享受。',
             'f10-t': '多引擎快捷搜索',
             'f10-d': '搜索框支持 Bing、Google、ChatGPT、DeepSeek 等多引擎一键切换，还可自定义添加搜索引擎。新标签页即可快速发起搜索，无需记忆网址。',
             'f11-t': '天气时钟小组件',
@@ -823,8 +798,8 @@
             'f15-t': '订阅源云端同步',
             'f15-d': '通过 Google Tasks 列表实现订阅源云端同步（微软待办停服过渡期同样支持），多设备间无缝切换，你的阅读列表永不丢失。',
             'showcase-3-title': '桌面模式 · 新标签页焕然一新',
-            'showcase-3-1': '4 种背景来源 + 毛玻璃 UI',
-            'showcase-3-1-d': ' - 内置壁纸 / 必应每日一图 / 纯色 / 自定义上传',
+            'showcase-3-1': '5 种背景来源 + 毛玻璃 UI',
+            'showcase-3-1-d': ' - 内置壁纸 / Bing 每日一图 / Unsplash 每日一图 / 纯色 / 自定义上传',
             'showcase-3-2': '6 大搜索引擎 + 天气时钟小组件',
             'showcase-3-2-d': ' - 信息一目了然，随手切换',
             'showcase-3-3': '番茄钟 · 便签 · Markdown · 白板 · 每日一言',
@@ -850,8 +825,6 @@
             'f17-d': '自选商品页交给扩展，按 5 分钟 ~ 6 小时自由设定检查频率，价格变动折线图一目了然，降价达到门槛自动通知。取价全程只在浏览器内读取已渲染的价格，不会替您登录、加购或下单。'
         },
         'en': {
-            'nav-theme': 'Themes',
-            'nav-privacy': 'Privacy',
             'nav-sponsor': 'Sponsor',
             'tagline-simple': 'New Tab, New Start, New World',
             'tagline-emotional': 'To-Do · Desktop · RSS · Mind Map · Dashboard · Price Tracking, all in one',
@@ -985,10 +958,10 @@
             'feature-drag-desc': 'Freely drag task cards to reorder priorities with visual placeholder feedback. Order auto-saves and syncs across devices.',
             'feature-price-title': '💲 Price Tracking',
             'feature-price-desc': 'Add a JD, Taobao, Tmall, Amazon, or eBay product page to your watchlist, view details and price history side by side in the side panel, set the check frequency from 5 minutes to 6 hours, and get alerted when the price drops past your threshold.',
-            'waterfall7': 'Bing daily wallpaper, a fresh desktop every day',
+            'waterfall7': 'Bing / Unsplash daily wallpaper, a fresh desktop every day',
             'waterfall8': 'RSS one-click subscribe, information aggregated',
             'f9-t': 'Desktop Daily Wallpaper',
-            'f9-d': 'Bing daily picks auto-refresh, or use custom backgrounds. Adjustable transparency — every new tab is a visual treat.',
+            'f9-d': 'Bing / Unsplash daily picks auto-refresh, or use custom backgrounds. Adjustable transparency — every new tab is a visual treat.',
             'f10-t': 'Multi-Engine Quick Search',
             'f10-d': 'Search bar supports Bing, Google, ChatGPT, DeepSeek and more with one-click switching. You can also add custom search engines. Search right from your new tab, no URLs needed.',
             'f11-t': 'Weather & Clock Widget',
@@ -1002,8 +975,8 @@
             'f15-t': 'Feed Cloud Sync',
             'f15-d': 'Sync subscriptions via Google Tasks lists (also supported during the Microsoft To Do transition). Seamless switching between devices. Your reading list is never lost.',
             'showcase-3-title': 'Desktop Mode · A Brand New New Tab',
-            'showcase-3-1': '4 background sources + Frosted glass UI',
-            'showcase-3-1-d': ' - Built-in / Bing daily / Solid color / Custom upload',
+            'showcase-3-1': '5 background sources + Frosted glass UI',
+            'showcase-3-1-d': ' - Built-in / Bing daily / Unsplash daily / Solid color / Custom upload',
             'showcase-3-2': '6 search engines + Weather & clock widgets',
             'showcase-3-2-d': ' - info at a glance, switch anytime',
             'showcase-3-3': 'Pomodoro · Notes · Markdown · Whiteboard · Daily Quote',
@@ -1107,8 +1080,8 @@
 
     // 动态slogan打字效果
     const sloganList = currentLang === 'zh'
-        ? ['新标签，新起点，新世界', '离线编辑，联网自动同步，数据永不丢失', '必应每日一图 + 空闲特效，桌面焕然一新', 'RSS 一键订阅 · OPML 导入 · 全文搜索', '番茄钟 · 便签 · 白板 · 每日一言，桌面小组件一应俱全', '手机App同步，移动办公无缝接力']
-        : ['New Tab, New Start, New World', 'Edit offline, auto-sync online, data never lost', 'Bing daily wallpaper + idle effects, fresh desktop', 'RSS subscribe · OPML import · Full-text search', 'Pomodoro · Notes · Whiteboard · Daily Quote, desktop widgets', 'Mobile app sync, seamless mobile office'];
+        ? ['新标签，新起点，新世界', '离线编辑，联网自动同步，数据永不丢失', 'Bing / Unsplash 每日一图 + 空闲特效，桌面焕然一新', 'RSS 一键订阅 · OPML 导入 · 全文搜索', '番茄钟 · 便签 · 白板 · 每日一言，桌面小组件一应俱全', '手机App同步，移动办公无缝接力']
+        : ['New Tab, New Start, New World', 'Edit offline, auto-sync online, data never lost', 'Bing / Unsplash daily wallpaper + idle effects, fresh desktop', 'RSS subscribe · OPML import · Full-text search', 'Pomodoro · Notes · Whiteboard · Daily Quote, desktop widgets', 'Mobile app sync, seamless mobile office'];
     let sloganIndex = 0, charIndex = 0, isDeleting = false;
     const dynamicElement = document.getElementById('dynamic-slogan');
 

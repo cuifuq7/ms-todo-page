@@ -64,6 +64,7 @@ nav {
     gap: 12px;
     text-decoration: none;
     color: inherit;
+    white-space: nowrap;
 }
 
 .logo img {
@@ -75,7 +76,7 @@ nav {
 .nav-links {
     display: flex;
     align-items: center;
-    gap: 1.5rem;
+    gap: 0.85rem;
 }
 
 .nav-links a, .nav-links span {
@@ -87,7 +88,8 @@ nav {
     display: flex;
     align-items: center;
     gap: 6px;
-    font-size: 1rem;
+    font-size: 0.9rem;
+    white-space: nowrap;
     padding: 6px 0;
     border-bottom: 2px solid transparent;
 }
@@ -95,6 +97,18 @@ nav {
 .nav-links a:hover, .nav-links span:hover {
     color: var(--primary-color);
     border-bottom-color: var(--primary-color);
+}
+
+.nav-links a.active {
+    color: var(--primary-color);
+    border-bottom-color: transparent;
+}
+
+.nav-links a:focus-visible,
+.nav-links .nav-lang:focus-visible {
+    outline: 2px solid var(--primary-color);
+    outline-offset: 3px;
+    border-radius: 4px;
 }
 
 .nav-links .btn-sponsor-nav {
@@ -1405,7 +1419,7 @@ footer {
     }
 }
 
-/* ========== 移动端布局修复（导航换行、Hero 缩放、避免横向溢出） ========== */
+/* 窄屏下菜单整体换行居中，宽屏保持单行 */
 @media (max-width: 992px) {
     nav {
         flex-wrap: wrap;
@@ -1434,7 +1448,30 @@ footer {
     .nav-lang {
         margin-left: 0;
     }
+}
 
+/* 小屏收紧菜单项，去掉装饰图标，减少吸顶导航占用的行数 */
+@media (max-width: 600px) {
+    .nav-links {
+        gap: 0.2rem 0.7rem;
+    }
+
+    .nav-links a i {
+        display: none;
+    }
+
+    .nav-links a,
+    .nav-links span {
+        font-size: 0.82rem;
+        padding: 2px 0;
+    }
+
+    .nav-lang {
+        padding: 1px 12px;
+    }
+}
+
+@media (max-width: 992px) {
     .tech-grid {
         grid-template-columns: repeat(2, 1fr);
     }

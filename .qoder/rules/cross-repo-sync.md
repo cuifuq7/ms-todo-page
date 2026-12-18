@@ -1,6 +1,6 @@
 ---
 description: ToDo Hub 四仓库拓扑与跨仓库改动联动规则：识别改动点、定位契约真源、按传播矩阵同步修改主程序/API/数据库/官网
-globs: 
+globs:
 alwaysApply: true
 ---
 
@@ -13,25 +13,26 @@ alwaysApply: true
 
 ## 一、仓库拓扑
 
-| 仓库 | 绝对路径 | 定位 | 部署 |
-|---|---|---|---|
-| 主程序 | `/Users/workspace/lb/ms-todo/ms-todo` | MV3 浏览器扩展（Chrome/Edge 同源），全部 UI、本地数据层、Google/微软账号通道、价格与 RSS 功能 | Chrome 商店；`manifest.json` 为版本唯一来源 |
+| 仓库  | 绝对路径                                            | 定位                                                                                         | 部署                                                     |
+|-----|-------------------------------------------------|--------------------------------------------------------------------------------------------|--------------------------------------------------------|
+| 主程序 | `/Users/workspace/lb/ms-todo/ms-todo`           | MV3 浏览器扩展（Chrome/Edge 同源），全部 UI、本地数据层、Google/微软账号通道、价格与 RSS 功能                             | Chrome 商店；`manifest.json` 为版本唯一来源                      |
 | API | `/Users/workspace/lb/ms-todo/ms-todo-api-proxy` | **无状态**代理 Worker：OAuth、天气 / Favicon / Google API 转发、版本检测、IP 查询、活动推广；`/api/user/save` 只做转发壳 | `api.mstodo.dpdns.org`（Cloudflare Worker + Vercel 双通道） |
-| 数据库 | `/Users/workspace/lb/ms-todo/ms-todo-database` | **有状态** Worker + D1，全系统唯一持有 D1 绑定与 Cron Trigger | 同上域按路径分发或独立子域 |
-| 官网 | `/Users/workspace/lb/ms-todo/ms-todo-page` | 静态站：落地页、下载、登录与 OAuth 回调、隐私政策、条款、价格门户 | `mstodo.dpdns.org`（CNAME） |
+| 数据库 | `/Users/workspace/lb/ms-todo/ms-todo-database`  | **有状态** Worker + D1，全系统唯一持有 D1 绑定与 Cron Trigger                                            | 同上域按路径分发或独立子域                                          |
+| 官网  | `/Users/workspace/lb/ms-todo/ms-todo-page`      | 静态站：落地页、下载、登录与 OAuth 回调、隐私政策、条款、价格门户                                                       | `mstodo.dpdns.org`（CNAME）                              |
 
 ## 二、契约真源（改动前必读，禁止凭记忆）
 
-| 契约 | 唯一真源 |
-|---|---|
-| 扩展出口地址、OAuth 与官网地址 | `ms-todo/js/core/core-config.js`（`API_BASE`、`ENDPOINTS`、官网 / Worker / redirectUri） |
-| 允许版本白名单 | `ms-todo-api-proxy/api/version-check.js` 的 `ALLOWED_VERSIONS` |
-| 表结构与字段语义 | `ms-todo-database/sql/schema.sql` |
-| 后端路由全表 | `ms-todo-api-proxy/app.js` 顶部路由注释 |
-| 数据写入字段清单 | `ms-todo/js/core/api.js`（`/api/user/save` 载荷）↔ `ms-todo-database/core/db.js`（INSERT/UPDATE 与 `initDatabase` 补列） |
-| 官网入口与下载 | `ms-todo-page/index.html`、`CNAME`、`_redirects`、`files/ToDo_Hub.crx` |
-| 多浏览器 manifest 基准 | `ms-todo/.OpenSpec/manifest/manifest-edge.json`（自检脚本 F4/F5 直接读取，`content_scripts` 须与主 manifest 逐字一致） |
-| core 三层职责约定 | `ms-todo/.OpenSpec/core-layers.md`（`js/core/*` 改动的规范来源，§6 为提交前自检项 F1~F6） |
+| 契约                 | 唯一真源                                                                                                            |
+|--------------------|-----------------------------------------------------------------------------------------------------------------|
+| 扩展出口地址、OAuth 与官网地址 | `ms-todo/js/core/core-config.js`（`API_BASE`、`ENDPOINTS`、官网 / Worker / redirectUri）                              |
+| 允许版本白名单            | `ms-todo-api-proxy/api/version-check.js` 的 `ALLOWED_VERSIONS`                                                   |
+| 表结构与字段语义           | `ms-todo-database/sql/schema.sql`                                                                               |
+| 后端路由全表             | `ms-todo-api-proxy/app.js` 顶部路由注释                                                                               |
+| 数据写入字段清单           | `ms-todo/js/core/api.js`（`/api/user/save` 载荷）↔ `ms-todo-database/core/db.js`（INSERT/UPDATE 与 `initDatabase` 补列） |
+| 官网入口与下载            | `ms-todo-page/index.html`、`CNAME`、`_redirects`、`files/ToDo_Hub.crx`                                             |
+| 多浏览器 manifest 基准   | `ms-todo/.OpenSpec/manifest/manifest-edge.json`（自检脚本 F4/F5 直接读取，`content_scripts` 须与主 manifest 逐字一致）            |
+| core 三层职责约定        | `ms-todo/.OpenSpec/core-layers.md`（`js/core/*` 改动的规范来源，§6 为提交前自检项 F1~F6）                                        |
+| 关于代理API层           | 要重点考虑中国区用户考虑无法使用google等被限制的网站                                                                                   |
 
 ## 三、改动传播矩阵（命中即必须检查下游）
 
@@ -60,3 +61,4 @@ alwaysApply: true
 3. 收尾必须给出「一致性核对」：契约两端是否对齐（如版本号 ↔ 白名单、字段 ↔ 表结构、域名 ↔ 权限 ↔ 回调），以及需要人工执行的部署步骤（`wrangler deploy`、`npm run db:init`、secret 轮换、商店发版）。
 4. 涉及线上不可逆操作（建表、删列、改密钥、发版）时先说明影响再等待确认，不擅自执行。
 5. 改动 `js/**` 或任一 manifest 后必须跑 `node tools/check-core-layers.js`，六项全绿才算完成；`ms-todo/.OpenSpec/manifest/*` 与 `ms-todo/.OpenSpec/core-layers.md` 是自检的硬路径依赖，禁止删除或搬家。
+6. 不要修改`ms-todo/.OpenSpec/PRIVACY.md`、`ms-todo-page/PRIVACY.md`内容

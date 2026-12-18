@@ -52,14 +52,11 @@ window.SITE_ROOT = (function() {
 window.NAV_HTML = '<nav>' +
     '<div class="logo"><a href="' + window.SITE_ROOT + '"><img src="' + window.SITE_ROOT + 'img/logo/logo.png" alt="ToDo Hub Logo"> ToDo Hub</a></div>' +
     '<div class="nav-links">' +
-        '<a href="' + window.SITE_ROOT + '#features"><i class="fa-solid fa-star"></i> <span data-i18n="nav-features">功能</span></a>' +
-        '<a href="' + window.SITE_ROOT + '#showcase"><i class="fa-solid fa-eye"></i> <span data-i18n="nav-showcase">预览</span></a>' +
-        '<a href="' + window.SITE_ROOT + '#faq"><i class="fa-solid fa-circle-question"></i> FAQ</a>' +
-        '<a href="' + window.SITE_ROOT + 'app/"><i class="fa-solid fa-download"></i> <span data-i18n="nav-app">应用入口</span></a>' +
+        '<a href="' + window.SITE_ROOT + '"><i class="fa-solid fa-house"></i> <span data-i18n="nav-home">首页</span></a>' +
         '<a href="' + window.SITE_ROOT + 'privacy/"><i class="fa-solid fa-lock"></i> <span data-i18n="nav-privacypolicy">隐私政策</span></a>' +
         '<a href="' + window.SITE_ROOT + 'terms/"><i class="fa-solid fa-file-contract"></i> <span data-i18n="nav-terms">服务条款</span></a>' +
         '<a href="' + window.SITE_ROOT + 'price-tracker.html"><i class="fa-solid fa-tags"></i> <span data-i18n="nav-pricetracker">价格跟踪</span></a>' +
-        '<div class="nav-lang" onclick="toggleLanguage()"><i class="fa-solid fa-globe"></i> <span id="lang-btn-text">English</span></div>' +
+        '<div class="nav-lang" role="button" tabindex="0" onclick="toggleLanguage()"><i class="fa-solid fa-globe"></i> <span id="lang-btn-text">English</span></div>' +
     '</div>' +
 '</nav>';
 
@@ -82,12 +79,9 @@ window.FOOTER_HTML = '<footer>' +
 /* ========== 公共 i18n 键（nav / footer） ========== */
 window.COMMON_I18N = {
     'zh': {
-        'nav-features': '功能',
-        'nav-showcase': '预览',
-        'nav-faq': 'FAQ',
+        'nav-home': '首页',
         'nav-privacypolicy': '隐私政策',
         'nav-pricetracker': '价格跟踪',
-        'nav-app': '应用入口',
         'nav-terms': '服务条款',
         'footer-repo': '代码仓库',
         'footer-issue': '提交 Issue',
@@ -103,12 +97,9 @@ window.COMMON_I18N = {
         'footer-visitors': '本站总访问量 {n} 次'
     },
     'en': {
-        'nav-features': 'Features',
-        'nav-showcase': 'Showcase',
-        'nav-faq': 'FAQ',
+        'nav-home': 'Home',
         'nav-privacypolicy': 'Privacy Policy',
         'nav-pricetracker': 'Price Tracker',
-        'nav-app': 'App',
         'nav-terms': 'Terms of Service',
         'footer-repo': 'Repository',
         'footer-issue': 'Submit Issue',
@@ -347,6 +338,174 @@ window.toggleLanguage = function() {
 };
 
 /**
+ * 初始化导航菜单：
+ *  - 所有页面共用同一套菜单（由 NAV_HTML 注入）
+ *  - 页面链接按当前路径高亮，首页锚点链接按滚动位置高亮
+ *  - 站内锚点点击平滑滚动、更新地址栏 hash，不触发整页刷新
+ *  - 同步吸顶导航高度作为锚点滚动偏移，避免标题被遮挡
+ */
+window.initNavMenu = function() {
+    var nav = document.querySelector('nav');
+    if (!nav) return;
+    var links = Array.prototype.slice.call(nav.querySelectorAll('.nav-links a'));
+    if (!links.length) return;
+
+    function normalizePath(pathname) {
+        return (pathname || '').replace(/index\.html$/, '');
+    }
+    var currentPath = normalizePath(location.pathname);
+    var rootPath = '/';
+    try {
+        rootPath = normalizePath(new URL(window.SITE_ROOT || '/', location.href).pathname);
+    } catch (e) {
+        rootPath = '/';
+    }
+    if (rootPath !== '/' && rootPath.charAt(rootPath.length - 1) === '/') {
+        rootPath = rootPath.slice(0, -1);
+    }
+    var isHome = currentPath === rootPath || currentPath === rootPath + '/';
+
+    function syncScrollPadding() {
+        document.documentElement.style.scrollPaddingTop = (nav.offsetHeight + 12) + 'px';
+    }
+    syncScrollPadding();
+    window.addEventListener('resize', syncScrollPadding);
+
+    // 语言切换按钮支持键盘操作
+    var langBtn = nav.querySelector('.nav-lang');
+    if (langBtn) {
+        langBtn.addEventListener('keydown', function(ev) {
+            if (ev.key === 'Enter' || ev.key === ' ') {
+                ev.preventDefault();
+                window.toggleLanguage();
+            }
+        });
+    }
+
+    // 解析每个链接：页面链接 / 站内锚点链接
+    var pageLinks = [];
+    var anchorLinks = [];
+    links.forEach(function(link) {
+        var href = link.getAttribute('href') || '';
+        var hashIndex = href.indexOf('#');
+        var pathPart = hashIndex === -1 ? href : href.slice(0, hashIndex);
+        var hash = hashIndex === -1 ? '' : href.slice(hashIndex);
+        var targetPath = '';
+        if (pathPart) {
+            try { targetPath = normalizePath(new URL(pathPart, location.href).pathname); } catch (e) { targetPath = ''; }
+        }
+        var linkPath = targetPath || currentPath;
+        if (hash) {
+            anchorLinks.push({ link: link, hash: hash, path: linkPath });
+        } else if (linkPath) {
+            pageLinks.push({ link: link, path: linkPath });
+        }
+    });
+
+    function clearActive() {
+        links.forEach(function(link) {
+            link.classList.remove('active');
+            link.removeAttribute('aria-current');
+        });
+    }
+
+    // 页面链接：当前路径匹配时高亮（首页单独匹配根路径）
+    function isRootPath(p) {
+        return p === rootPath || p === rootPath + '/' || p === '/';
+    }
+    var currentPageLink = null;
+    if (isHome) {
+        for (var h = 0; h < pageLinks.length; h++) {
+            if (isRootPath(pageLinks[h].path)) {
+                currentPageLink = pageLinks[h].link;
+                break;
+            }
+        }
+    } else {
+        var candidates = pageLinks.filter(function(item) {
+            return item.path !== '/' && item.path !== '' && !isRootPath(item.path);
+        });
+        candidates.sort(function(a, b) { return b.path.length - a.path.length; });
+        for (var i = 0; i < candidates.length; i++) {
+            var p = candidates[i].path;
+            if (currentPath === p || currentPath === p + '/' || currentPath.indexOf(p.charAt(p.length - 1) === '/' ? p : p + '/') === 0) {
+                currentPageLink = candidates[i].link;
+                break;
+            }
+        }
+    }
+
+    // 首页链接：已在首页时只平滑回顶，不刷新页面（避免重复计次）
+    pageLinks.forEach(function(item) {
+        if (!isRootPath(item.path)) return;
+        item.link.addEventListener('click', function(ev) {
+            if (ev.defaultPrevented || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+            if (!isHome) return;
+            ev.preventDefault();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+            if (history.pushState) history.pushState(null, '', location.pathname + location.search);
+            setActive(item.link);
+        });
+    });
+
+    // 首页锚点链接：点击平滑滚动（不刷新页面，避免重复计次）
+    anchorLinks.forEach(function(item) {
+        item.link.addEventListener('click', function(ev) {
+            if (ev.defaultPrevented || ev.button !== 0 || ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+            if (item.path !== currentPath) return;
+            var target = document.getElementById(item.hash.slice(1));
+            if (!target) return;
+            ev.preventDefault();
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            if (history.pushState) history.pushState(null, '', item.hash);
+            else location.hash = item.hash;
+            setActive(item.link);
+        });
+    });
+
+    function setActive(link) {
+        clearActive();
+        if (link) {
+            link.classList.add('active');
+            link.setAttribute('aria-current', 'true');
+        } else if (currentPageLink) {
+            currentPageLink.classList.add('active');
+            currentPageLink.setAttribute('aria-current', 'page');
+        }
+    }
+
+    // 首页滚动联动高亮当前区块
+    var visibleAnchors = anchorLinks.filter(function(item) {
+        return isHome && item.path === currentPath && document.getElementById(item.hash.slice(1));
+    });
+    if (visibleAnchors.length) {
+        var ticking = false;
+        var updateByScroll = function() {
+            ticking = false;
+            var probe = window.scrollY + nav.offsetHeight + 96;
+            var activeItem = null;
+            visibleAnchors.forEach(function(item) {
+                var el = document.getElementById(item.hash.slice(1));
+                if (!el) return;
+                var top = el.getBoundingClientRect().top + window.scrollY;
+                if (top <= probe) activeItem = item;
+            });
+            setActive(activeItem ? activeItem.link : null);
+        };
+        var onScroll = function() {
+            if (ticking) return;
+            ticking = true;
+            window.requestAnimationFrame(updateByScroll);
+        };
+        window.addEventListener('scroll', onScroll, { passive: true });
+        window.addEventListener('resize', onScroll);
+        updateByScroll();
+    } else {
+        setActive(null);
+    }
+};
+
+/**
  * 初始化：注入 nav/footer，合并页面 i18n，设置初始内容
  * 由 DOMContentLoaded 自动调用
  */
@@ -355,6 +514,7 @@ window.initCommon = function() {
     if (navPlaceholder) navPlaceholder.outerHTML = window.NAV_HTML;
     var footerPlaceholder = document.getElementById('footer-placeholder');
     if (footerPlaceholder) footerPlaceholder.outerHTML = window.FOOTER_HTML;
+    window.initNavMenu();
     window.injectVisitorFooter();
     window.initVisitorCount();
     window.updateContent();

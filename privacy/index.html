@@ -394,6 +394,7 @@
             <li>空闲特效设置（雪花、下雨、樱花、萤火虫、石封开采、矿工散步）</li>
         </ul>
         <p><strong>存储：</strong>如果您已登录，收藏网站会同步到您的任务账户（默认 Google Tasks，或 Microsoft To Do）中的「Todo-Desktop」列表下，以实现跨设备同步。其他所有桌面设置仅存储在您的浏览器本地存储中。</p>
+        <p><strong>Unsplash 每日一图（可选）：</strong>如果您选择「来源 Unsplash」作为桌面背景，扩展会先向自有中转节点申请一组 Unsplash 接口密钥（节点只负责下发密钥，不再转发图片流量），随后由您的浏览器直接调用 Unsplash 官方接口（<code>api.unsplash.com</code>）取图，并从 Unsplash 图片 CDN（<code>images.unsplash.com</code>）加载该图片。依 Unsplash API 指南要求，摄影者姓名、其主页链接，以及该图片在 Unsplash 上的页面链接会展示在桌面设置面板的「来源 Unsplash」选项中（桌面页面本体不显示任何角标）。我们不会下载、存储或处理图片本身，本地仅缓存图片地址与署名文字，跨天后会重新向 Unsplash 获取。若直连不可用（网络受限或 Unsplash 配额耗尽），扩展会回退为向自有中转节点获取图片地址。</p>
 
         <h3>2.8 便签、Markdown 文档与白板（仅本地，可选）</h3>
         <p>您自己的创作内容——便签（文本与图片）、Markdown 文档（文本与图片）、白板画布（笔迹与标注）——存储在浏览器本地的专用 IndexedDB 数据库（<code>StickyNotesDB</code>、<code>MarkdownDocsDB</code>、<code>WhiteboardDB</code>）中。图片以 Blob 数据形式与文本分离存储。</p>
@@ -481,7 +482,8 @@
                 <tr><td>Open-Meteo API</td><td>天气小组件（直连，无代理）</td><td>地理坐标</td></tr>
                 <tr><td>BigDataCloud API</td><td>反向地理编码（城市名称查询）</td><td>地理坐标</td></tr>
                 <tr><td>Google Favicon 服务</td><td>网站图标（通过自有中转节点）</td><td>网站域名</td></tr>
-                <tr><td>自有中转节点 (api.mstodo.dpdns.org / api.gtodo.dpdns.org)</td><td>Google 中转模式（中国大陆长期使用时）：OAuth 授权码交换、令牌刷新与 Google API 请求经这些节点转发</td><td>OAuth 授权码、令牌，以及被转发的请求 URL 与请求头</td></tr>
+                <tr><td>Unsplash</td><td>桌面「来源 Unsplash」背景：由您的浏览器直接调用 Unsplash 接口获取图片地址，图片本身从 Unsplash 图片 CDN 加载</td><td>您的浏览器向 Unsplash 接口与图片 CDN 请求图片时对方可见的 IP 地址</td></tr>
+                <tr><td>自有中转节点 (api.mstodo.dpdns.org / api.gtodo.dpdns.org)</td><td>Google 中转模式（中国大陆长期使用时）：OAuth 授权码交换、令牌刷新与 Google API 请求经这些节点转发；节点同时为桌面背景「来源 Unsplash」下发接口密钥组，并在直连不可用时兜底代为获取图片地址</td><td>OAuth 授权码、令牌，以及被转发的请求 URL 与请求头；桌面背景部分：请求的 IP 地址与请求头，以及下发的接口密钥组</td></tr>
                 <tr><td>您选定用于价格跟踪的购物站点（如 jd.com、taobao.com、tmall.com、amazon.com、ebay.com）</td><td>价格跟踪：读取商品页上已渲染的价格</td><td>商品页请求本身（由您的浏览器或后台标签页发出）；不发送订单与账号数据</td></tr>
             </tbody>
         </table>
@@ -630,6 +632,7 @@
             <li>Idle effect settings (snow, rain, cherry blossom, firefly, stone-sealed mining, miner stroll)</li>
         </ul>
         <p><strong>Storage:</strong> If you are logged in, bookmark websites are synchronized to your task account (Google Tasks by default, or Microsoft To Do) under a dedicated "Todo-Desktop" list for cross-device sync. All other desktop settings are stored exclusively in your local browser storage.</p>
+        <p><strong>Unsplash daily photo (optional):</strong> If you choose "Source: Unsplash" as the desktop background, the extension first asks our relay node for a group of Unsplash API keys (the node only issues keys — it no longer relays photo traffic), then your browser queries Unsplash's official API directly (<code>api.unsplash.com</code>) and loads the photo from Unsplash's image CDN (<code>images.unsplash.com</code>). The photographer's name and profile link, along with a link to the photo's Unsplash page, are shown in the "Source: Unsplash" option inside the Desktop Settings panel (no attribution badge is displayed on the desktop page itself), as Unsplash's API guidelines require. We do not download, store, or process the photo itself; only its address and the attribution text are cached locally, and the photo is re-fetched from Unsplash when the day changes. If the direct query is unavailable (restricted network or exhausted Unsplash quota), the extension falls back to asking our relay node to look up the photo address.</p>
 
         <h3>2.8 Sticky Notes, Markdown Documents and Whiteboard (Local Only, Optional)</h3>
         <p>Your own creations — sticky notes (text and images), Markdown documents (text and images), and whiteboard canvas data (strokes and annotations) — are stored locally in your browser using dedicated IndexedDB databases (<code>StickyNotesDB</code>, <code>MarkdownDocsDB</code>, <code>WhiteboardDB</code>). Images are stored as Blob data separately from text.</p>
@@ -717,7 +720,8 @@
                 <tr><td>Open-Meteo API</td><td>Weather widget (direct, no proxy)</td><td>Geographic coordinates</td></tr>
                 <tr><td>BigDataCloud API</td><td>Reverse geocoding (city name lookup)</td><td>Geographic coordinates</td></tr>
                 <tr><td>Google Favicon Service</td><td>Website icons (via our relay node)</td><td>Website domain names</td></tr>
-                <tr><td>Our relay node (api.mstodo.dpdns.org / api.gtodo.dpdns.org)</td><td>Google relay mode (used for long-term access from mainland China): OAuth code exchange, token refresh, and Google API requests are forwarded through these nodes</td><td>OAuth authorization code, tokens, and the proxied request URL and headers</td></tr>
+                <tr><td>Unsplash</td><td>Desktop "Source: Unsplash" background: your browser queries Unsplash's API directly for the photo address, and the photo itself is loaded from Unsplash's image CDN</td><td>The IP address visible to Unsplash when your browser requests the photo from its API and from its image CDN</td></tr>
+                <tr><td>Our relay node (api.mstodo.dpdns.org / api.gtodo.dpdns.org)</td><td>Google relay mode (used for long-term access from mainland China): OAuth code exchange, token refresh, and Google API requests are forwarded through these nodes. The nodes also issue the Unsplash API key group for the desktop background (Source: Unsplash) and act as a fallback for the photo lookup</td><td>OAuth authorization code, tokens, and the proxied request URL and headers; for the desktop background: the request IP address and headers, and the issued API key group</td></tr>
                 <tr><td>Shopping sites you selected for price tracking (e.g. jd.com, taobao.com, tmall.com, amazon.com, ebay.com)</td><td>Price tracking: reading the price already rendered on product pages</td><td>The product page request itself (issued by your browser or a background tab); no order or account data is sent</td></tr>
             </tbody>
         </table>
