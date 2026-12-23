@@ -1117,6 +1117,15 @@ footer {
 .new-feature-card:nth-child(4) .feature-img-placeholder {
     background: linear-gradient(135deg, #e8f8f0 0%, #d4f0e4 100%);
 }
+.new-feature-card:nth-child(5) .feature-img-placeholder {
+    background: linear-gradient(135deg, #f3e8ff 0%, #e9d5ff 100%);
+}
+.new-feature-card:nth-child(6) .feature-img-placeholder {
+    background: linear-gradient(135deg, #e0f2fe 0%, #bae6fd 100%);
+}
+.new-feature-card:nth-child(7) .feature-img-placeholder {
+    background: linear-gradient(135deg, #dcfce7 0%, #bbf7d0 100%);
+}
 
 .feature-badge {
     position: absolute;
