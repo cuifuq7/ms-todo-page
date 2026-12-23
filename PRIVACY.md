@@ -255,7 +255,7 @@ We may update this Privacy Policy from time to time. Updated versions will be pu
 
 If you have questions about this Privacy Policy or wish to request deletion of your data, please contact us:
 
-- GitHub Issues: https://github.com/cuifuq7/ms-todo-page/issues
+- Terms of Service: https://mstodo.dpdns.org/terms
 
 ---
 
@@ -508,4 +508,4 @@ RSS 订阅数据（订阅源 URL、标题、标签、描述）存储在您的浏
 
 如果您对本隐私权政策有任何疑问，或希望申请删除您的数据，请通过以下方式联系我们：
 
-- GitHub Issues: https://github.com/cuifuq7/ms-todo-page/issues
+- 服务条款：https://mstodo.dpdns.org/terms

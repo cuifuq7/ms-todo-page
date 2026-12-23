@@ -63,14 +63,11 @@ window.NAV_HTML = '<nav>' +
 /* ========== 共享页脚 HTML ========== */
 window.FOOTER_HTML = '<footer>' +
     '<div class="footer-links">' +
-        '<a href="https://github.com/cuifuq7/ms-todo" target="_blank"><i class="fa-brands fa-github"></i> <span data-i18n="footer-repo">代码仓库</span></a>' +
-        '<a href="https://github.com/cuifuq7/ms-todo/issues" target="_blank"><i class="fa-solid fa-circle-exclamation"></i> <span data-i18n="footer-issue">提交 Issue</span></a>' +
         '<a href="' + window.SITE_ROOT + '"><i class="fa-solid fa-house"></i> <span data-i18n="footer-home">返回首页</span></a>' +
         '<a href="' + window.SITE_ROOT + 'app/"><i class="fa-solid fa-download"></i> <span data-i18n="footer-app">应用入口</span></a>' +
         '<a href="' + window.SITE_ROOT + 'privacy/"><i class="fa-solid fa-lock"></i> <span data-i18n="footer-privacy">隐私政策</span></a>' +
         '<a href="' + window.SITE_ROOT + 'terms/"><i class="fa-solid fa-file-contract"></i> <span data-i18n="footer-terms">服务条款</span></a>' +
         '<a href="' + window.SITE_ROOT + 'price-tracker.html"><i class="fa-solid fa-tags"></i> <span data-i18n="footer-pricetracker">价格跟踪</span></a>' +
-        '<a href="https://github.com/cuifuq7" target="_blank"><i class="fa-solid fa-user"></i> <span data-i18n="footer-contact">联系作者</span></a>' +
     '</div>' +
     '<p class="footer-copyright">&copy; 2026 ToDo Hub. <span data-i18n="footer-copy">基于 Google Tasks 与 Microsoft To Do 官方 API 构建，与 Google LLC 及微软公司均无附属关系。</span></p>' +
     '<p class="footer-copyright" style="margin-top: 0.5rem;" data-i18n="footer-version">当前版本 v5.6.2.6 | 更新于 2026-12-22</p>' +
@@ -83,9 +80,6 @@ window.COMMON_I18N = {
         'nav-privacypolicy': '隐私政策',
         'nav-pricetracker': '价格跟踪',
         'nav-terms': '服务条款',
-        'footer-repo': '代码仓库',
-        'footer-issue': '提交 Issue',
-        'footer-contact': '联系作者',
         'footer-home': '返回首页',
         'footer-app': '应用入口',
         'footer-privacy': '隐私政策',
@@ -101,9 +95,6 @@ window.COMMON_I18N = {
         'nav-privacypolicy': 'Privacy Policy',
         'nav-pricetracker': 'Price Tracker',
         'nav-terms': 'Terms of Service',
-        'footer-repo': 'Repository',
-        'footer-issue': 'Submit Issue',
-        'footer-contact': 'Contact Author',
         'footer-home': 'Back to Home',
         'footer-app': 'App Entry',
         'footer-privacy': 'Privacy Policy',
